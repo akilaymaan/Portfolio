@@ -84,7 +84,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/akilaymaan/darktalent",
     category: ["web3", "zk"],
-    gradient: "from-[#1a1a2e] via-[#16213e] to-[#0f3460]",
+    image: "/darktalent.png",
   },
   {
     id: "coldchain-pay",
