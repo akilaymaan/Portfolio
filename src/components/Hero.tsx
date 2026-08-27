@@ -24,6 +24,21 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-5xl mx-auto text-center">
         <SectionReveal>
+          <div className="mb-8 flex justify-center">
+            <div className="relative">
+              <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white/10 shadow-[0_0_40px_rgba(114,9,183,0.3)]">
+                <img
+                  src="/profile.png"
+                  alt="Akil Ayman"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-400 border-2 border-[#0a0a14] animate-pulse" />
+            </div>
+          </div>
+        </SectionReveal>
+
+        <SectionReveal delay={50}>
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-xs font-medium text-white/60 tracking-wide">

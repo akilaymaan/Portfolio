@@ -69,9 +69,19 @@ export default function About() {
           </div>
         </SectionReveal>
 
-        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
           <SectionReveal className="lg:col-span-3">
-            <div className="space-y-5 text-white/60 text-sm sm:text-base leading-relaxed">
+            <div className="flex items-start gap-5 mb-6">
+              <div className="hidden sm:block flex-shrink-0">
+                <div className="w-20 h-20 rounded-2xl overflow-hidden border border-white/10">
+                  <img
+                    src="/profile.png"
+                    alt="Akil Ayman"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <div className="space-y-5 text-white/60 text-sm sm:text-base leading-relaxed">
               <p>
                 I am an AI/ML engineer and builder working across AI agents,
                 automation, full-stack development, and Web3 infrastructure. My
@@ -89,6 +99,7 @@ export default function About() {
                 I build products that solve real problems — from hackathon-winning
                 Web3 protocols to AI-powered automation systems for businesses.
               </p>
+            </div>
             </div>
           </SectionReveal>
 
