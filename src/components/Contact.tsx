@@ -9,7 +9,7 @@ export default function Contact() {
       <div className="max-w-3xl mx-auto text-center">
         <SectionReveal>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
-            Have an idea worth building?
+            Have an Idea Worth Building?
           </h2>
           <p className="text-lg text-white/40 mb-10">
             Let&apos;s turn it into something real.

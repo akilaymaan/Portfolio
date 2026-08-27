@@ -252,7 +252,7 @@ export default function Projects() {
               Projects
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-3">
-              Selected work
+              Selected Work
             </h2>
             <p className="text-sm text-white/40 mt-2 max-w-lg">
               Real systems built across AI, Web3, and full-stack development.

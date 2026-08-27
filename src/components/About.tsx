@@ -64,7 +64,7 @@ export default function About() {
               About
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-3">
-              Engineering intelligent systems
+              Engineering Intelligent Systems
             </h2>
           </div>
         </SectionReveal>

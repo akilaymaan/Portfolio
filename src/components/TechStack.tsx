@@ -28,7 +28,7 @@ export default function TechStack() {
               Tech Stack
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-3">
-              Technical arsenal
+              Technical Arsenal
             </h2>
           </div>
         </SectionReveal>

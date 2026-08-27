@@ -13,7 +13,7 @@ export default function Education() {
               Education
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-3">
-              Academic background
+              Academic Background
             </h2>
           </div>
         </SectionReveal>
