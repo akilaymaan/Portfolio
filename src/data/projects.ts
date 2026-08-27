@@ -40,7 +40,7 @@ export const projects: Project[] = [
     achievement: "Web3 Hackathon Winner — Stellar BuildStation, Kozhikode",
     category: ["web3", "stellar", "zk"],
     featured: true,
-    gradient: "from-[#7209B7] via-[#3A0CA3] to-[#0a0a14]",
+    image: "/nebula.png",
   },
   {
     id: "hemolink",
@@ -106,7 +106,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/akilaymaan/coldchain-pay",
     category: ["web3", "stellar"],
-    gradient: "from-[#00b4d8] via-[#0077b6] to-[#023e8a]",
+    image: "/coldchainpay.png",
   },
   {
     id: "stellar-cosmic-split",
@@ -121,7 +121,7 @@ export const projects: Project[] = [
     technologies: ["React", "TypeScript", "Vite", "Freighter", "Stellar"],
     github: "https://github.com/akilaymaan/stellar-cosmic-split",
     category: ["web3", "stellar", "fullstack"],
-    gradient: "from-[#F72585] via-[#7209B7] to-[#3A0CA3]",
+    image: "/stellar-cosmic-split.png",
   },
   {
     id: "chronolegacy",
@@ -143,7 +143,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/akilaymaan/ChronoLegacy",
     category: ["web3", "stellar"],
-    gradient: "from-[#fca311] via-[#e63946] to-[#1d3557]",
+    image: "/chronolegacy.png",
   },
   {
     id: "crm-app",
@@ -165,7 +165,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/akilaymaan/crm-app",
     category: ["fullstack"],
-    gradient: "from-[#4361ee] via-[#3A0CA3] to-[#1a1a2e]",
+    image: "/crmapp.png",
   },
   {
     id: "devtrack",
