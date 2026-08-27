@@ -24,19 +24,6 @@ export const experiences: Experience[] = [
     highlight: true,
   },
   {
-    id: "hastus",
-    role: "AI Engineer",
-    company: "Hastus Energy",
-    period: "June 2026 — July 2026",
-    description:
-      "Developed AI-driven automation workflows and intelligent systems for business and operational use cases.",
-    responsibilities: [
-      "Integrated AI services and APIs into existing business infrastructure",
-      "Streamlined business workflows through intelligent automation",
-      "Built automated processes for operational efficiency",
-    ],
-  },
-  {
     id: "shri-raja",
     role: "AI Intern",
     company: "Shri Raja Ramtek FPO Ltd.",

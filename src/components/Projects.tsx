@@ -37,7 +37,25 @@ function ProjectCard({
         </div>
       )}
 
-      <div className={`p-6 ${project.featured ? "pt-8" : ""} flex flex-col flex-grow`}>
+      {/* Image / Gradient Header */}
+      <div className={`relative h-44 overflow-hidden rounded-t-2xl ${
+        project.featured ? "" : ""
+      }`}>
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={project.name}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className={`w-full h-full bg-gradient-to-br ${project.gradient || "from-[#1a1a2e] via-[#2d2d44] to-[#0a0a14]"} flex items-center justify-center`}>
+            <span className="text-4xl font-bold text-white/10">{project.name.charAt(0)}</span>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a14] via-transparent to-transparent" />
+      </div>
+
+      <div className={`p-6 ${project.featured ? "pt-4" : ""} flex flex-col flex-grow`}>
         <div className="flex items-start justify-between gap-3 mb-3">
           <div>
             <h3 className="text-xl font-bold text-white group-hover:text-white/95 transition-colors">

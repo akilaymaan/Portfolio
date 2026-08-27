@@ -10,6 +10,8 @@ export interface Project {
   achievement?: string;
   category: string[];
   featured?: boolean;
+  image?: string;
+  gradient?: string;
 }
 
 export const projects: Project[] = [
@@ -38,6 +40,7 @@ export const projects: Project[] = [
     achievement: "Web3 Hackathon Winner — Stellar BuildStation, Kozhikode",
     category: ["web3", "stellar", "zk"],
     featured: true,
+    gradient: "from-[#7209B7] via-[#3A0CA3] to-[#0a0a14]",
   },
   {
     id: "hemolink",
@@ -61,6 +64,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/akilaymaan/HemoLink",
     category: ["ai", "fullstack"],
+    image: "/hemolink.png",
   },
   {
     id: "darktalent",
@@ -80,6 +84,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/akilaymaan/darktalent",
     category: ["web3", "zk"],
+    gradient: "from-[#1a1a2e] via-[#16213e] to-[#0f3460]",
   },
   {
     id: "coldchain-pay",
@@ -101,6 +106,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/akilaymaan/coldchain-pay",
     category: ["web3", "stellar"],
+    gradient: "from-[#00b4d8] via-[#0077b6] to-[#023e8a]",
   },
   {
     id: "stellar-cosmic-split",
@@ -115,6 +121,7 @@ export const projects: Project[] = [
     technologies: ["React", "TypeScript", "Vite", "Freighter", "Stellar"],
     github: "https://github.com/akilaymaan/stellar-cosmic-split",
     category: ["web3", "stellar", "fullstack"],
+    gradient: "from-[#F72585] via-[#7209B7] to-[#3A0CA3]",
   },
   {
     id: "chronolegacy",
@@ -136,6 +143,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/akilaymaan/ChronoLegacy",
     category: ["web3", "stellar"],
+    gradient: "from-[#fca311] via-[#e63946] to-[#1d3557]",
   },
   {
     id: "crm-app",
@@ -157,6 +165,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/akilaymaan/crm-app",
     category: ["fullstack"],
+    gradient: "from-[#4361ee] via-[#3A0CA3] to-[#1a1a2e]",
   },
   {
     id: "devtrack",
@@ -177,5 +186,6 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/akilaymaan/DevTrack",
     category: ["fullstack"],
+    image: "/devtrack.png",
   },
 ];
