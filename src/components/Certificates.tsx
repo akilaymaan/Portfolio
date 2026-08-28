@@ -1,71 +1,93 @@
 "use client";
 
-import React from "react";
-import SectionReveal from "./SectionReveal";
+import { motion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import { certificates } from "@/data/certificates";
+import { education } from "@/data/site";
+import { EASE, VIEWPORT_SOFT } from "@/lib/anim";
+import { SectionHeader } from "./ui/SectionHeader";
 
 export default function Certificates() {
   return (
-    <section id="certificates" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <SectionReveal>
-          <div className="mb-12">
-            <span className="text-[0.65rem] uppercase tracking-[0.25em] text-[#00f5ff]/70 font-medium">
-              Certifications
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-3">
-              Certificates
-            </h2>
-          </div>
-        </SectionReveal>
+    <section
+      id="certificates"
+      className="relative z-10 scroll-mt-24 py-28 md:py-36"
+    >
+      <div className="shell">
+        <SectionHeader
+          label="Certificates"
+          align="split"
+          title="Credentials"
+          lede="Verified IBM credentials. Every entry links to its live certificate page."
+        />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {certificates.map((cert, idx) => (
-            <SectionReveal key={cert.id} delay={idx * 80}>
-              <div className="group p-5 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300 flex flex-col h-full">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-[#4361ee]/10 border border-[#4361ee]/20 flex items-center justify-center flex-shrink-0">
-                    <span className="text-sm font-bold text-[#4361ee]">
-                      IBM
-                    </span>
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white/80 leading-tight truncate">
-                      {cert.name}
-                    </p>
-                    <p className="text-[0.65rem] text-white/35 mt-0.5">
-                      {cert.issuer} {cert.date ? `• ${cert.date}` : ""}
-                    </p>
-                  </div>
+        <ul className="flex flex-col">
+          {certificates.map((c, i) => (
+            <motion.li
+              key={c.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_SOFT}
+              transition={{ duration: 0.6, ease: EASE, delay: i * 0.06 }}
+            >
+              <a
+                href={c.url}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor-label="VERIFY"
+                className="group relative flex items-center gap-6 border-t border-white/8 py-6 transition-colors last:border-b md:py-7"
+              >
+                {/* hover wash */}
+                <span className="pointer-events-none absolute inset-x-[-1.5rem] inset-y-0 rounded-lg bg-white/[0.02] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+                <span className="mono relative w-8 shrink-0 text-[10px] tracking-[0.16em] text-white/20 transition-colors duration-300 group-hover:text-[#8f8dff]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+
+                <div className="relative min-w-0 flex-1">
+                  <h3 className="text-[15px] font-medium tracking-[-0.015em] text-white/85 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:text-white md:text-[17px]">
+                    {c.name}
+                  </h3>
+                  <p className="mono mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] tracking-[0.12em] text-white/28">
+                    <span>{c.issuer.toUpperCase()}</span>
+                    {c.code && (
+                      <>
+                        <span className="text-white/12">·</span>
+                        <span>{c.code}</span>
+                      </>
+                    )}
+                  </p>
                 </div>
 
-                <div className="mt-auto">
-                  <a
-                    href={cert.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#00f5ff]/60 hover:text-[#00f5ff] transition-colors"
-                  >
-                    View Certificate
-                    <svg
-                      className="w-3 h-3"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                      />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </SectionReveal>
+                <span className="mono relative hidden shrink-0 text-[10px] tracking-[0.14em] text-white/25 sm:block">
+                  {c.date.toUpperCase()}
+                </span>
+
+                <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 text-white/35 transition-all duration-500 group-hover:border-[#6e6bff]/50 group-hover:bg-[#6e6bff]/10 group-hover:text-white">
+                  <ArrowUpRight
+                    size={13}
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </span>
+              </a>
+            </motion.li>
           ))}
-        </div>
+        </ul>
+
+        {/* education — deliberately quiet */}
+        <motion.div
+          className="mt-20 flex flex-col gap-2 border-l border-white/10 pl-6"
+          initial={{ opacity: 0, x: -12 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={VIEWPORT_SOFT}
+          transition={{ duration: 0.7, ease: EASE }}
+        >
+          <span className="label">Education</span>
+          <p className="mt-2 text-[17px] font-medium tracking-[-0.02em] text-white/85">
+            {education.institution}
+          </p>
+          <p className="text-[13.5px] text-white/40">{education.degree}</p>
+        </motion.div>
       </div>
     </section>
   );

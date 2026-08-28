@@ -1,25 +1,31 @@
 export interface TechCategory {
+  id: string;
+  n: string;
   name: string;
   items: string[];
 }
 
 export const techStack: TechCategory[] = [
   {
+    id: "ai",
+    n: "01",
     name: "AI & Machine Learning",
     items: [
-      "LLM Applications",
-      "RAG Pipelines",
+      "LLM Application Development",
+      "RAG Pipeline Design",
       "FAISS Vector Stores",
       "Autonomous AI Agents",
       "MCP Integrations",
       "Fine-Tuning",
       "QLoRA",
       "Unsloth",
-      "Scoring & Ranking",
+      "Scoring & Ranking Algorithms",
       "Prompt Engineering",
     ],
   },
   {
+    id: "cloud",
+    n: "02",
     name: "Cloud & Infrastructure",
     items: [
       "GCP",
@@ -31,11 +37,13 @@ export const techStack: TechCategory[] = [
       "CI/CD",
       "REST APIs",
       "API Gateway Patterns",
-      "Linux & Bash",
+      "Linux / Bash",
     ],
   },
   {
-    name: "Full-Stack",
+    id: "fullstack",
+    n: "03",
+    name: "Full-Stack Development",
     items: [
       "Python",
       "FastAPI",
@@ -51,6 +59,8 @@ export const techStack: TechCategory[] = [
     ],
   },
   {
+    id: "web3",
+    n: "04",
     name: "Web3",
     items: [
       "Stellar",

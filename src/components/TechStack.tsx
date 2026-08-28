@@ -1,64 +1,59 @@
 "use client";
 
-import React from "react";
-import SectionReveal from "./SectionReveal";
+import { motion } from "motion/react";
 import { techStack } from "@/data/techstack";
-
-const categoryColors: Record<string, string> = {
-  "AI & Machine Learning": "from-[#7209B7]/20 to-[#F72585]/10 border-[#7209B7]/20",
-  "Cloud & Infrastructure": "from-[#00f5ff]/15 to-[#4361ee]/10 border-[#00f5ff]/15",
-  "Full-Stack": "from-[#4361ee]/15 to-[#3A0CA3]/10 border-[#4361ee]/15",
-  "Web3": "from-[#F72585]/15 to-[#7209B7]/10 border-[#F72585]/15",
-};
-
-const badgeColors: Record<string, string> = {
-  "AI & Machine Learning": "bg-[#7209B7]/15 text-[#c084fc] border-[#7209B7]/25",
-  "Cloud & Infrastructure": "bg-[#00f5ff]/10 text-[#67e8f9] border-[#00f5ff]/20",
-  "Full-Stack": "bg-[#4361ee]/10 text-[#93c5fd] border-[#4361ee]/20",
-  "Web3": "bg-[#F72585]/10 text-[#fda4af] border-[#F72585]/20",
-};
+import { EASE, VIEWPORT_SOFT } from "@/lib/anim";
+import { SectionHeader } from "./ui/SectionHeader";
 
 export default function TechStack() {
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <SectionReveal>
-          <div className="mb-12">
-            <span className="text-[0.65rem] uppercase tracking-[0.25em] text-[#00f5ff]/70 font-medium">
-              Tech Stack
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-3">
-              Technical Arsenal
-            </h2>
-          </div>
-        </SectionReveal>
+    <section id="stack" className="relative z-10 scroll-mt-24 py-28 md:py-36">
+      <div className="shell">
+        <SectionHeader
+          label="Stack"
+          align="split"
+          title="The tools underneath"
+          lede="What I actually reach for. No percentages — these are either things I've shipped with or things I haven't."
+        />
 
-        <div className="grid sm:grid-cols-2 gap-4">
-          {techStack.map((category, idx) => (
-            <SectionReveal key={category.name} delay={idx * 80}>
-              <div
-                className={`p-6 rounded-2xl border bg-gradient-to-br ${
-                  categoryColors[category.name] || "from-white/5 to-white/0 border-white/10"
-                } transition-all duration-300 hover:border-white/15`}
-              >
-                <h3 className="text-sm font-semibold text-white/80 mb-4 tracking-wide">
-                  {category.name}
+        <div className="flex flex-col">
+          {techStack.map((cat, ci) => (
+            <motion.div
+              key={cat.id}
+              className="group grid gap-6 border-t border-white/8 py-9 last:border-b md:grid-cols-[240px_1fr] md:gap-10 md:py-11"
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_SOFT}
+              transition={{ duration: 0.7, ease: EASE, delay: ci * 0.05 }}
+            >
+              <div className="flex items-baseline gap-4 md:block">
+                <span className="mono text-[10px] tracking-[0.18em] text-white/20 transition-colors duration-500 group-hover:text-[#8f8dff]">
+                  {cat.n}
+                </span>
+                <h3 className="text-[17px] font-medium tracking-[-0.02em] text-white/85 md:mt-3">
+                  {cat.name}
                 </h3>
-                <div className="flex flex-wrap gap-2">
-                  {category.items.map((item) => (
-                    <span
-                      key={item}
-                      className={`inline-flex items-center px-3 py-1.5 text-[0.7rem] font-medium rounded-full border ${
-                        badgeColors[category.name] ||
-                        "bg-white/5 text-white/70 border-white/10"
-                      }`}
+              </div>
+
+              <ul className="flex flex-wrap items-baseline gap-x-2 gap-y-2.5">
+                {cat.items.map((item, i) => (
+                  <li key={item} className="flex items-baseline gap-2">
+                    <motion.span
+                      className="mono inline-block cursor-default text-[12px] tracking-[0.02em] text-white/40 transition-colors duration-300 hover:text-white"
+                      whileHover={{ y: -2 }}
+                      transition={{ type: "spring", stiffness: 500, damping: 24 }}
                     >
                       {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </SectionReveal>
+                    </motion.span>
+                    {i < cat.items.length - 1 && (
+                      <span className="text-white/12" aria-hidden>
+                        /
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
           ))}
         </div>
       </div>

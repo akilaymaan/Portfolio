@@ -1,32 +1,44 @@
-import Navigation from "@/components/Navigation";
-import CursorGlow from "@/components/CursorGlow";
+import PageLoader from "@/components/PageLoader";
+import Cursor from "@/components/Cursor";
+import Background from "@/components/Background";
+import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
+import BuildsSection from "@/components/BuildsSection";
+import ExperienceTimeline from "@/components/ExperienceTimeline";
+import NebulaCaseStudy from "@/components/NebulaCaseStudy";
+import ProjectGrid from "@/components/ProjectGrid";
+import ObsiLoomSection from "@/components/ObsiLoomSection";
 import TechStack from "@/components/TechStack";
-import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
 import Achievements from "@/components/Achievements";
 import Certificates from "@/components/Certificates";
-import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
-      <CursorGlow />
-      <Navigation />
-      <main className="min-h-screen">
+      <PageLoader />
+      <Background />
+      <Cursor />
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <Navbar />
+
+      <main id="main">
+        {/* AI → Automation → Products → Web3 → ZK → Infrastructure */}
         <Hero />
-        <About />
+        <BuildsSection />
+        <ExperienceTimeline />
+        <ObsiLoomSection />
+        <NebulaCaseStudy />
+        <ProjectGrid />
         <TechStack />
-        <Experience />
-        <Projects />
         <Achievements />
         <Certificates />
-        <Education />
         <Contact />
       </main>
+
       <Footer />
     </>
   );

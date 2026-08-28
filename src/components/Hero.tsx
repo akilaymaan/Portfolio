@@ -1,123 +1,202 @@
 "use client";
 
-import React from "react";
-import SectionReveal from "./SectionReveal";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { ArrowDown, MapPin } from "lucide-react";
+import { Github } from "./ui/BrandIcons";
+import { site } from "@/data/site";
+import { EASE } from "@/lib/anim";
+import SystemVisualization from "./SystemVisualization";
+import { Magnetic } from "./ui/Magnetic";
+
+const BASE = 1.55; // waits out the loader
 
 export default function Hero() {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+
+  // The hero doesn't cut — it recedes into the section below it.
+  const copyY = useTransform(scrollYProgress, [0, 1], ["0%", "38%"]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.62], [1, 0]);
+  const vizScale = useTransform(scrollYProgress, [0, 1], [1, 0.7]);
+  const vizY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
+  const vizOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const vizBlur = useTransform(scrollYProgress, [0, 0.9], ["blur(0px)", "blur(6px)"]);
+
+  /** Drops a scroll-linked value when the user prefers reduced motion. */
+  const s = <T,>(v: T) => (reduce ? undefined : v);
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-20 overflow-hidden">
-      {/* Animated grid background */}
-      <div className="absolute inset-0 opacity-[0.03]">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-      </div>
+    <section
+      id="top"
+      ref={ref}
+      className="relative z-10 min-h-[100svh] pb-24 pt-[calc(var(--nav-h)+3rem)] lg:pb-0"
+    >
+      <div className="shell grid items-center gap-14 lg:min-h-[calc(100svh-var(--nav-h))] lg:grid-cols-[1.05fr_1fr] lg:gap-8">
+        {/* ---------- copy ---------- */}
+        <motion.div
+          className="relative z-10 max-w-[42rem]"
+          style={{ y: s(copyY), opacity: s(copyOpacity) }}
+        >
+          <motion.div
+            className="flex items-center gap-3"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: EASE, delay: BASE }}
+          >
+            <span className="h-px w-8 bg-gradient-to-r from-[#6e6bff] to-transparent" />
+            <span className="label text-white/45">{site.eyebrow}</span>
+          </motion.div>
 
-      {/* Gradient orbs */}
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-[#7209B7]/10 blur-[120px] animate-[pulse_8s_ease-in-out_infinite]" />
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-[#00f5ff]/8 blur-[100px] animate-[pulse_10s_ease-in-out_infinite_2s]" />
-
-      <div className="relative z-10 max-w-5xl mx-auto text-center">
-        <SectionReveal>
-          <div className="mb-8 flex justify-center">
-            <div className="relative">
-              <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white/10 shadow-[0_0_40px_rgba(114,9,183,0.3)]">
-                <img
-                  src="/profile.png"
-                  alt="Akil Ayman"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-400 border-2 border-[#0a0a14] animate-pulse" />
-            </div>
-          </div>
-        </SectionReveal>
-
-        <SectionReveal delay={50}>
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-medium text-white/60 tracking-wide">
-              Currently building with AI + Web3
-            </span>
-          </div>
-        </SectionReveal>
-
-        <SectionReveal delay={100}>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-[1.05] text-white mb-6">
-            Building{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f5ff] via-[#7209B7] to-[#F72585]">
-              Intelligent Systems
-            </span>{" "}
-            at the Intersection of{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7209B7] to-[#F72585]">
-              AI
-            </span>
-            ,{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F72585] to-[#ff6b6b]">
-              Automation
-            </span>{" "}
-            &{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f5ff] to-[#4361ee]">
-              Web3
-            </span>
-            .
+          <h1 className="display mt-7 text-[clamp(2.75rem,7.6vw,5.6rem)] text-white">
+            {site.headline.map((line, i) => (
+              <span key={line} className="block overflow-hidden pb-[0.06em]">
+                <motion.span
+                  className="block will-change-transform"
+                  initial={reduce ? { opacity: 0 } : { y: "110%" }}
+                  animate={reduce ? { opacity: 1 } : { y: "0%" }}
+                  transition={{
+                    duration: 1.05,
+                    ease: EASE,
+                    delay: BASE + 0.08 + i * 0.09,
+                  }}
+                >
+                  {i === 1 ? (
+                    <span className="bg-gradient-to-r from-white via-white to-white/45 bg-clip-text text-transparent">
+                      {line}
+                    </span>
+                  ) : (
+                    line
+                  )}
+                </motion.span>
+              </span>
+            ))}
           </h1>
-        </SectionReveal>
 
-        <SectionReveal delay={200}>
-          <p className="text-base sm:text-lg md:text-xl text-white/50 max-w-2xl mx-auto mb-4 leading-relaxed">
-            AI Engineer &bull; AI Automation Builder &bull; Web3 Developer
-          </p>
-        </SectionReveal>
+          <motion.p
+            className="mt-8 max-w-lg text-[15px] leading-relaxed text-white/45 md:text-[16px]"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: EASE, delay: BASE + 0.34 }}
+          >
+            {site.sub}
+          </motion.p>
 
-        <SectionReveal delay={250}>
-          <p className="text-sm sm:text-base text-white/40 max-w-xl mx-auto mb-10 leading-relaxed">
-            I build AI agents, automation systems, full-stack products, and
-            verifiable Web3 infrastructure &mdash; turning complex ideas into working
-            products.
-          </p>
-        </SectionReveal>
+          {/* CTAs */}
+          <motion.div
+            className="mt-11 flex flex-wrap items-center gap-3"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: EASE, delay: BASE + 0.44 }}
+          >
+            <Magnetic strength={0.28}>
+              <a
+                href="#nebula"
+                data-cursor="hover"
+                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-white px-6 py-3 text-[13px] font-medium text-[#050505] transition-colors"
+              >
+                <span className="absolute inset-0 -translate-y-full bg-gradient-to-b from-[#8f8dff] to-[#6e6bff] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
+                <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
+                  View Projects
+                </span>
+                <ArrowDown
+                  size={14}
+                  className="relative z-10 transition-all duration-300 group-hover:translate-y-0.5 group-hover:text-white"
+                />
+              </a>
+            </Magnetic>
 
-        <SectionReveal delay={300}>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="#projects"
-              onClick={(e) => {
-                e.preventDefault();
-                document
-                  .getElementById("projects")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="px-8 py-3.5 text-sm font-semibold text-[#0a0a14] bg-white/90 hover:bg-white rounded-full transition-all hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
-            >
-              View Projects
-            </a>
-            <a
-              href="https://github.com/akilaymaan"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-3.5 text-sm font-semibold text-white/80 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-full transition-all hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-            >
-              GitHub
-            </a>
-          </div>
-        </SectionReveal>
+            <Magnetic strength={0.28}>
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor-label="GITHUB"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-white/12 px-6 py-3 text-[13px] text-white/75 transition-all duration-300 hover:border-[#6e6bff]/55 hover:bg-[#6e6bff]/[0.08] hover:text-white"
+              >
+                <Github
+                  size={14}
+                  className="transition-transform duration-500 group-hover:rotate-[14deg]"
+                />
+                GitHub
+              </a>
+            </Magnetic>
+          </motion.div>
 
-        {/* Scroll indicator */}
-        <SectionReveal delay={500}>
-          <div className="mt-20 flex flex-col items-center gap-2 animate-bounce">
-            <span className="text-[0.65rem] uppercase tracking-[0.2em] text-white/30">
-              Scroll
+          {/* meta strip */}
+          <motion.div
+            className="mono mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 text-[11px] tracking-[0.14em] text-white/30"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.9, ease: EASE, delay: BASE + 0.6 }}
+          >
+            <span className="inline-flex items-center gap-2">
+              <MapPin size={11} className="text-white/25" />
+              {site.location.toUpperCase()}
             </span>
-            <div className="w-[1px] h-8 bg-gradient-to-b from-white/20 to-transparent" />
+            <span className="inline-flex items-center gap-2.5">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inset-0 rounded-full bg-emerald-400" />
+                {!reduce && (
+                  <motion.span
+                    className="absolute inset-0 rounded-full bg-emerald-400"
+                    animate={{ scale: [1, 2.8, 1], opacity: [0.7, 0, 0.7] }}
+                    transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut" }}
+                  />
+                )}
+              </span>
+              {site.availability.toUpperCase()}
+            </span>
+          </motion.div>
+        </motion.div>
+
+        {/* ---------- visualization ---------- */}
+        <motion.div
+          className="relative -mx-2 sm:mx-0 lg:-mr-6"
+          style={{
+            scale: s(vizScale),
+            y: s(vizY),
+            opacity: s(vizOpacity),
+            filter: s(vizBlur),
+          }}
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.3, ease: EASE, delay: BASE + 0.15 }}
+        >
+          <div className="mono mb-3 flex items-center justify-between px-1 text-[10px] tracking-[0.18em] text-white/20">
+            <span>SYSTEM MAP</span>
+            <span className="hidden sm:inline">v2026.1</span>
           </div>
-        </SectionReveal>
+          <SystemVisualization />
+        </motion.div>
       </div>
+
+      {/* scroll cue */}
+      <motion.div
+        className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        style={{ opacity: s(copyOpacity) }}
+        transition={{ duration: 1, delay: BASE + 0.8 }}
+      >
+        <span className="mono text-[9px] tracking-[0.24em] text-white/20">
+          SCROLL
+        </span>
+        <div className="relative h-9 w-px overflow-hidden bg-white/10">
+          {!reduce && (
+            <motion.div
+              className="absolute inset-x-0 h-3 bg-gradient-to-b from-transparent via-[#6e6bff] to-transparent"
+              animate={{ y: ["-100%", "300%"] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+            />
+          )}
+        </div>
+      </motion.div>
     </section>
   );
 }

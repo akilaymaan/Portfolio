@@ -1,66 +1,147 @@
 "use client";
 
-import React from "react";
-import SectionReveal from "./SectionReveal";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { Github, Linkedin } from "./ui/BrandIcons";
+import { site } from "@/data/site";
+import { EASE, VIEWPORT_SOFT } from "@/lib/anim";
+import { MaskLine, Reveal } from "./ui/Reveal";
+import { Magnetic } from "./ui/Magnetic";
 
 export default function Contact() {
-  return (
-    <section id="contact" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto text-center">
-        <SectionReveal>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
-            Have an Idea Worth Building?
-          </h2>
-          <p className="text-lg text-white/40 mb-10">
-            Let&apos;s turn it into something real.
-          </p>
-        </SectionReveal>
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "center center"],
+  });
+  const glow = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const glowScale = useTransform(scrollYProgress, [0, 1], [0.7, 1]);
 
-        <SectionReveal delay={100}>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="mailto:akilaymaan@gmail.com"
-              className="inline-flex items-center gap-2 px-8 py-3.5 text-sm font-semibold text-[#0a0a14] bg-white/90 hover:bg-white rounded-full transition-all hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+  return (
+    <section
+      id="contact"
+      ref={ref}
+      className="relative z-10 scroll-mt-24 overflow-hidden pb-24 pt-32 md:pb-32 md:pt-44"
+    >
+      {/* radial glow behind the CTA */}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[70vw] w-[70vw] max-h-[720px] max-w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px]"
+        style={{
+          opacity: reduce ? 0.55 : glow,
+          scale: reduce ? 1 : glowScale,
+          background:
+            "radial-gradient(circle, rgba(110,107,255,0.22) 0%, rgba(167,139,250,0.09) 45%, transparent 70%)",
+        }}
+      />
+
+      <div className="shell relative text-center">
+        <Reveal>
+          <span className="mono inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[10px] tracking-[0.18em] text-white/45">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inset-0 rounded-full bg-emerald-400" />
+              {!reduce && (
+                <motion.span
+                  className="absolute inset-0 rounded-full bg-emerald-400"
+                  animate={{ scale: [1, 2.6, 1], opacity: [0.7, 0, 0.7] }}
+                  transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut" }}
                 />
-              </svg>
-              Email Me
-            </a>
+              )}
+            </span>
+            {site.availability.toUpperCase()}
+          </span>
+        </Reveal>
+
+        <h2 className="display mx-auto mt-10 max-w-5xl text-[clamp(2.6rem,8vw,6.5rem)] text-white">
+          <MaskLine>Let&apos;s build</MaskLine>
+          <MaskLine delay={0.08}>
+            <span className="bg-gradient-to-r from-white via-white to-[#8f8dff]/70 bg-clip-text text-transparent">
+              something intelligent.
+            </span>
+          </MaskLine>
+        </h2>
+
+        <Reveal delay={0.2}>
+          <p className="mx-auto mt-8 max-w-lg text-[15px] leading-relaxed text-white/45 md:text-base">
+            AI systems. Automation. Web3 infrastructure. Let&apos;s turn the idea
+            into something real.
+          </p>
+        </Reveal>
+
+        {/* actions */}
+        <motion.div
+          className="mt-14 flex flex-wrap items-center justify-center gap-3"
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT_SOFT}
+          transition={{ duration: 0.8, ease: EASE, delay: 0.24 }}
+        >
+          <Magnetic strength={0.32}>
             <a
-              href="https://github.com/akilaymaan"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3.5 text-sm font-semibold text-white/80 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-full transition-all hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+              href={`mailto:${site.email}`}
+              data-cursor-label="EMAIL"
+              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-white px-7 py-3.5 text-[13px] font-medium text-[#050505]"
             >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-              </svg>
+              <span className="absolute inset-0 -translate-y-full bg-gradient-to-b from-[#8f8dff] to-[#6e6bff] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
+              <Mail
+                size={14}
+                className="relative z-10 transition-colors duration-300 group-hover:text-white"
+              />
+              <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
+                Email me
+              </span>
+              <ArrowUpRight
+                size={14}
+                className="relative z-10 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-white"
+              />
+            </a>
+          </Magnetic>
+
+          <Magnetic strength={0.32}>
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor-label="GITHUB"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-white/12 px-7 py-3.5 text-[13px] text-white/75 transition-all duration-300 hover:border-[#6e6bff]/55 hover:bg-[#6e6bff]/[0.08] hover:text-white"
+            >
+              <Github
+                size={14}
+                className="transition-transform duration-500 group-hover:rotate-[14deg]"
+              />
               GitHub
             </a>
+          </Magnetic>
+
+          <Magnetic strength={0.32}>
             <a
-              href="https://linkedin.com/in/akilayman"
+              href={site.linkedin}
               target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3.5 text-sm font-semibold text-white/80 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-full transition-all hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+              rel="noreferrer"
+              data-cursor-label="LINKEDIN"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-white/12 px-7 py-3.5 text-[13px] text-white/75 transition-all duration-300 hover:border-[#6e6bff]/55 hover:bg-[#6e6bff]/[0.08] hover:text-white"
             >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-              </svg>
+              <Linkedin
+                size={14}
+                className="transition-transform duration-500 group-hover:-rotate-[10deg]"
+              />
               LinkedIn
             </a>
-          </div>
-        </SectionReveal>
+          </Magnetic>
+        </motion.div>
+
+        <Reveal delay={0.34}>
+          <a
+            href={`mailto:${site.email}`}
+            className="mono mt-12 inline-block text-[12px] tracking-[0.14em] text-white/30 transition-colors hover:text-white/70"
+          >
+            <span className="link-underline">
+              {site.email.toUpperCase()}
+            </span>
+          </a>
+        </Reveal>
       </div>
     </section>
   );
