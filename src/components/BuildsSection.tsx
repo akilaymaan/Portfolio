@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { builds } from "@/data/builds";
 import { EASE, VIEWPORT_SOFT } from "@/lib/anim";
 import { SectionHeader } from "./ui/SectionHeader";
+import Portrait from "./Portrait";
 
 export default function BuildsSection() {
   const [active, setActive] = useState<number | null>(null);
@@ -25,7 +26,11 @@ export default function BuildsSection() {
           lede="Six areas that most of my work falls into — from language model applications and autonomous agents through to verifiable on-chain infrastructure."
         />
 
-        <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/8 bg-white/[0.06] sm:grid-cols-2 lg:grid-cols-3">
+        {/* portrait anchors the grid rather than sitting in a column of its own */}
+        <div className="grid gap-10 lg:grid-cols-[260px_1fr] lg:gap-12">
+          <Portrait />
+
+          <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/8 bg-white/[0.06] sm:grid-cols-2">
           {builds.map((b, i) => {
             const on = active === i;
             const off = active !== null && !on;
@@ -108,7 +113,8 @@ export default function BuildsSection() {
               </motion.li>
             );
           })}
-        </ul>
+          </ul>
+        </div>
       </div>
     </section>
   );
