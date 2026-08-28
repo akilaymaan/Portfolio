@@ -21,8 +21,8 @@ export interface Project {
   category: Category[];
   featured?: boolean;
   image?: string;
-  /** layout weight in the asymmetric grid */
-  span: "wide" | "tall" | "std";
+  /** how the card/modal visual is framed: screenshots cover, marks contain */
+  imageFit?: "cover" | "contain";
 }
 
 export const filters: { id: Category | "all"; label: string }[] = [
@@ -71,7 +71,6 @@ export const nebula: Project = {
   category: ["web3", "stellar", "zk"],
   featured: true,
   image: "/nebula.png",
-  span: "wide",
 };
 
 /** The Nebula pipeline, used by the scroll-driven case-study visualization. */
@@ -115,7 +114,6 @@ export const projects: Project[] = [
     github: "https://github.com/akilaymaan/HemoLink",
     category: ["ai", "fullstack"],
     image: "/hemolink.png",
-    span: "wide",
   },
   {
     id: "darktalent",
@@ -143,7 +141,6 @@ export const projects: Project[] = [
     github: "https://github.com/akilaymaan/darktalent",
     category: ["web3", "zk"],
     image: "/darktalent.png",
-    span: "std",
   },
   {
     id: "coldchain-pay",
@@ -174,7 +171,6 @@ export const projects: Project[] = [
     github: "https://github.com/akilaymaan/coldchain-pay",
     category: ["web3", "stellar"],
     image: "/coldchainpay.png",
-    span: "std",
   },
   {
     id: "chronolegacy",
@@ -207,11 +203,10 @@ export const projects: Project[] = [
     github: "https://github.com/akilaymaan/ChronoLegacy",
     category: ["web3", "stellar"],
     image: "/chronolegacy.png",
-    span: "tall",
   },
   {
     id: "stellar-cosmic-split",
-    name: "Cosmic Split",
+    name: "Stellar Cosmic Split",
     subtitle: "Group Expense Splitting on Stellar",
     year: "2026",
     description:
@@ -238,7 +233,7 @@ export const projects: Project[] = [
     github: "https://github.com/akilaymaan/stellar-cosmic-split",
     category: ["web3", "stellar", "fullstack"],
     image: "/stellar-cosmic-split.png",
-    span: "std",
+    imageFit: "contain",
   },
   {
     id: "devtrack",
@@ -271,7 +266,6 @@ export const projects: Project[] = [
     github: "https://github.com/akilaymaan/DevTrack",
     category: ["fullstack"],
     image: "/devtrack.png",
-    span: "wide",
   },
   {
     id: "crm-app",
@@ -306,6 +300,5 @@ export const projects: Project[] = [
     github: "https://github.com/akilaymaan/crm-app",
     category: ["fullstack", "ai"],
     image: "/crmapp.png",
-    span: "std",
   },
 ];

@@ -7,7 +7,7 @@ import { SectionHeader } from "./ui/SectionHeader";
 
 export default function TechStack() {
   return (
-    <section id="stack" className="relative z-10 scroll-mt-24 py-28 md:py-36">
+    <section id="stack" className="relative z-10 scroll-mt-24 py-24 md:py-28">
       <div className="shell">
         <SectionHeader
           label="Stack"

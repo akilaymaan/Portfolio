@@ -15,18 +15,27 @@ export function MaskLine({
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  // The observer has to sit on the clipping wrapper: an IntersectionObserver on
+  // the inner span never fires, because the ancestor's overflow clips it out.
   return (
-    <span className={`block overflow-hidden ${className}`}>
+    <motion.span
+      className={`block overflow-hidden ${className}`}
+      initial="hidden"
+      whileInView="show"
+      viewport={VIEWPORT_SOFT}
+    >
       <motion.span
         className="block will-change-transform"
-        initial={reduce ? { opacity: 0 } : { y: "110%" }}
-        whileInView={reduce ? { opacity: 1 } : { y: "0%" }}
-        viewport={VIEWPORT_SOFT}
+        variants={
+          reduce
+            ? { hidden: { opacity: 0 }, show: { opacity: 1 } }
+            : { hidden: { y: "110%" }, show: { y: "0%" } }
+        }
         transition={{ duration: 1, ease: EASE, delay }}
       >
         {children}
       </motion.span>
-    </span>
+    </motion.span>
   );
 }
 

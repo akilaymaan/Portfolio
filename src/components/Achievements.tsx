@@ -11,7 +11,7 @@ export default function Achievements() {
   return (
     <section
       id="achievements"
-      className="relative z-10 scroll-mt-24 py-28 md:py-36"
+      className="relative z-10 scroll-mt-24 py-24 md:py-28"
     >
       <div className="shell">
         <SectionHeader label="Achievements" title="Recognition" />

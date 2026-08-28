@@ -79,13 +79,22 @@ export default function ProjectModal({
             {/* header visual */}
             <div className="relative aspect-[16/7] w-full shrink-0 overflow-hidden bg-[#0f0f0f]">
               {project.image ? (
-                <Image
-                  src={project.image}
-                  alt=""
-                  fill
-                  sizes="768px"
-                  className="object-cover object-top opacity-50"
-                />
+                <>
+                  {project.imageFit === "contain" && (
+                    <div className="absolute inset-0 dot-field opacity-25" />
+                  )}
+                  <Image
+                    src={project.image}
+                    alt=""
+                    fill
+                    sizes="768px"
+                    className={`opacity-50 ${
+                      project.imageFit === "contain"
+                        ? "object-contain object-center p-8"
+                        : "object-cover object-top"
+                    }`}
+                  />
+                </>
               ) : (
                 <div className="absolute inset-0 dot-field opacity-40" />
               )}

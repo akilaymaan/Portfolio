@@ -11,7 +11,7 @@ export default function Certificates() {
   return (
     <section
       id="certificates"
-      className="relative z-10 scroll-mt-24 py-28 md:py-36"
+      className="relative z-10 scroll-mt-24 py-24 md:py-28"
     >
       <div className="shell">
         <SectionHeader
@@ -38,7 +38,7 @@ export default function Certificates() {
                 className="group relative flex items-center gap-6 border-t border-white/8 py-6 transition-colors last:border-b md:py-7"
               >
                 {/* hover wash */}
-                <span className="pointer-events-none absolute inset-x-[-1.5rem] inset-y-0 rounded-lg bg-white/[0.02] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <span className="pointer-events-none absolute inset-x-[-0.75rem] inset-y-0 rounded-lg bg-white/[0.02] opacity-0 transition-opacity duration-500 group-hover:opacity-100 md:inset-x-[-1.5rem]" />
 
                 <span className="mono relative w-8 shrink-0 text-[10px] tracking-[0.16em] text-white/20 transition-colors duration-300 group-hover:text-[#8f8dff]">
                   {String(i + 1).padStart(2, "0")}
@@ -76,7 +76,7 @@ export default function Certificates() {
 
         {/* education — deliberately quiet */}
         <motion.div
-          className="mt-20 flex flex-col gap-2 border-l border-white/10 pl-6"
+          className="mt-16 flex flex-col gap-2 border-l border-white/10 pl-6"
           initial={{ opacity: 0, x: -12 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={VIEWPORT_SOFT}

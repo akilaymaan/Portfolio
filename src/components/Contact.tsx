@@ -23,7 +23,7 @@ export default function Contact() {
     <section
       id="contact"
       ref={ref}
-      className="relative z-10 scroll-mt-24 overflow-hidden pb-24 pt-32 md:pb-32 md:pt-44"
+      className="relative z-10 scroll-mt-24 overflow-hidden pb-24 pt-24 md:pb-28 md:pt-28"
     >
       {/* radial glow behind the CTA */}
       <motion.div
@@ -38,23 +38,7 @@ export default function Contact() {
       />
 
       <div className="shell relative text-center">
-        <Reveal>
-          <span className="mono inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[10px] tracking-[0.18em] text-white/45">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inset-0 rounded-full bg-emerald-400" />
-              {!reduce && (
-                <motion.span
-                  className="absolute inset-0 rounded-full bg-emerald-400"
-                  animate={{ scale: [1, 2.6, 1], opacity: [0.7, 0, 0.7] }}
-                  transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut" }}
-                />
-              )}
-            </span>
-            {site.availability.toUpperCase()}
-          </span>
-        </Reveal>
-
-        <h2 className="display mx-auto mt-10 max-w-5xl text-[clamp(2.6rem,8vw,6.5rem)] text-white">
+        <h2 className="display mx-auto max-w-5xl text-[clamp(2.6rem,8vw,6.5rem)] text-white">
           <MaskLine>Let&apos;s build</MaskLine>
           <MaskLine delay={0.08}>
             <span className="bg-gradient-to-r from-white via-white to-[#8f8dff]/70 bg-clip-text text-transparent">

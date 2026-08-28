@@ -21,13 +21,13 @@ export default function ProjectGrid() {
   );
 
   return (
-    <section id="projects" className="relative z-10 scroll-mt-24 py-28 md:py-36">
+    <section id="projects" className="relative z-10 scroll-mt-24 py-24 md:py-28">
       <div className="shell">
         <SectionHeader
-          label="Selected Builds"
+          label="The Archive"
           align="split"
           title="Selected builds"
-          lede="Seven more systems across AI, Web3 and full-stack product work. Every one is open source — the descriptions come from what the repositories actually contain."
+          lede="Seven additional builds across AI, Web3 and full-stack product work. Every one is open source — the descriptions come from what the repositories actually contain."
         />
 
         {/* filters */}
@@ -67,7 +67,7 @@ export default function ProjectGrid() {
         {/* grid */}
         <motion.div
           layout
-          className="grid auto-rows-min grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"
+          className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {shown.map((p, i) => (

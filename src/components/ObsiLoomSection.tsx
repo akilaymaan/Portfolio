@@ -24,7 +24,7 @@ export default function ObsiLoomSection() {
   return (
     <section
       id="obsiloom"
-      className="relative z-10 scroll-mt-24 overflow-hidden py-28 md:py-40"
+      className="relative z-10 scroll-mt-24 overflow-hidden py-24 md:py-28"
     >
       {/* section-local ambience */}
       <div
@@ -141,7 +141,7 @@ export default function ObsiLoomSection() {
                   </div>
 
                   <div className="py-4 md:pt-5">
-                    <p className="mono text-[10.5px] tracking-[0.12em] text-white">
+                    <p className="mono text-[10.5px] tracking-[0.12em] text-white md:min-h-[3em]">
                       {f.label.toUpperCase()}
                     </p>
                     <p className="mono mt-1 text-[9px] tracking-[0.1em] text-white/28">

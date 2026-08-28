@@ -31,6 +31,7 @@ export const certificates: Certificate[] = [
   {
     id: "watson-services",
     name: "Watson Services — Rapid Development for AI",
+    code: "CERDAI1IN",
     issuer: "IBM Career Education Program",
     url: "https://courses.ibmcep.cognitiveclass.ai/certificates/95e152f2240743c1bc374d373ff81301",
     date: "October 2025",

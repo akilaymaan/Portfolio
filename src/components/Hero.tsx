@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { ArrowDown, MapPin } from "lucide-react";
 import { Github } from "./ui/BrandIcons";
@@ -15,6 +15,17 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
 
+  // Below lg the hero is taller than the viewport, so the scroll-out would
+  // empty it while it is still on screen. Keep the recede for lg and up.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setWide(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -28,16 +39,16 @@ export default function Hero() {
   const vizOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const vizBlur = useTransform(scrollYProgress, [0, 0.9], ["blur(0px)", "blur(6px)"]);
 
-  /** Drops a scroll-linked value when the user prefers reduced motion. */
-  const s = <T,>(v: T) => (reduce ? undefined : v);
+  /** Drops a scroll-linked value when it shouldn't apply. */
+  const s = <T,>(v: T) => (reduce || !wide ? undefined : v);
 
   return (
     <section
       id="top"
       ref={ref}
-      className="relative z-10 min-h-[100svh] pb-24 pt-[calc(var(--nav-h)+3rem)] lg:pb-0"
+      className="relative z-10 min-h-[100svh] pb-16 pt-[calc(var(--nav-h)+3rem)] md:pb-20 lg:pb-0"
     >
-      <div className="shell grid items-center gap-14 lg:min-h-[calc(100svh-var(--nav-h))] lg:grid-cols-[1.05fr_1fr] lg:gap-8">
+      <div className="shell grid items-center gap-14 lg:min-h-[calc(100svh-var(--nav-h)-3rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-8">
         {/* ---------- copy ---------- */}
         <motion.div
           className="relative z-10 max-w-[42rem]"

@@ -73,7 +73,7 @@ function Stage({
           </span>
         </div>
 
-        <span className="mono text-[10px] font-medium leading-snug tracking-[0.12em] text-white">
+        <span className="mono block min-h-[2.75em] text-[10px] font-medium leading-snug tracking-[0.12em] text-white">
           {label.toUpperCase()}
         </span>
         <span className="mono mt-1.5 text-[9px] leading-snug tracking-[0.1em] text-white/28">
@@ -241,7 +241,7 @@ export default function NebulaCaseStudy() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="nebula" className="relative z-10 scroll-mt-24 py-28 md:py-40">
+    <section id="nebula" className="relative z-10 scroll-mt-24 py-24 md:py-28">
       {/* ---------- masthead ---------- */}
       <div className="shell">
         <Reveal>

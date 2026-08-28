@@ -42,8 +42,7 @@ export default function ProjectCard({
       `radial-gradient(340px circle at ${x * 100}% ${y * 100}%, rgba(110,107,255,0.10), transparent 70%)`
   );
 
-  const wide = project.span === "wide";
-  const tall = project.span === "tall";
+  const contain = project.imageFit === "contain";
 
   return (
     <motion.article
@@ -52,11 +51,7 @@ export default function ProjectCard({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -10, scale: 0.98 }}
       transition={{ duration: 0.55, ease: EASE }}
-      className={[
-        "group relative",
-        wide ? "md:col-span-2" : "",
-        tall ? "md:row-span-2" : "",
-      ].join(" ")}
+      className="group relative"
       style={{ perspective: 1200 }}
     >
       <motion.div
@@ -86,20 +81,21 @@ export default function ProjectCard({
           className="flex h-full w-full flex-col text-left outline-none"
         >
           {/* visual */}
-          <div
-            className={`relative w-full shrink-0 overflow-hidden bg-[#0f0f0f] ${
-              tall ? "aspect-[4/3]" : wide ? "aspect-[16/8]" : "aspect-[16/10]"
-            }`}
-          >
+          <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#0f0f0f]">
             {project.image ? (
               <>
+                {contain && <div className="absolute inset-0 dot-field opacity-25" />}
                 <Image
                   src={project.image}
                   alt=""
                   fill
                   priority={priority}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 640px"
-                  className="object-cover object-top opacity-55 transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform group-hover:scale-[1.045] group-hover:opacity-80"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 480px"
+                  className={`opacity-55 transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform group-hover:scale-[1.045] group-hover:opacity-80 ${
+                    contain
+                      ? "object-contain object-center p-10"
+                      : "object-cover object-top"
+                  }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/35 to-transparent" />
                 <div className="absolute inset-0 bg-[#6e6bff]/0 mix-blend-overlay transition-colors duration-700 group-hover:bg-[#6e6bff]/12" />
@@ -121,11 +117,7 @@ export default function ProjectCard({
           <div className="relative flex flex-1 flex-col p-6 md:p-7">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <h3
-                  className={`font-medium tracking-[-0.025em] text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 ${
-                    wide ? "text-[1.6rem] md:text-[2rem]" : "text-[1.4rem]"
-                  }`}
-                >
+                <h3 className="text-[1.35rem] font-medium leading-snug tracking-[-0.025em] text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
                   {project.name}
                 </h3>
                 <p className="mono mt-1.5 text-[10px] tracking-[0.12em] text-white/32 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
@@ -141,17 +133,13 @@ export default function ProjectCard({
               </span>
             </div>
 
-            <p
-              className={`mt-4 text-[13.5px] leading-relaxed text-white/40 ${
-                wide ? "max-w-xl" : ""
-              }`}
-            >
+            <p className="mt-4 text-[13.5px] leading-relaxed text-white/40">
               {project.description}
             </p>
 
             {/* tech metadata — settles in on hover */}
-            <div className="mono mt-auto flex flex-wrap gap-x-3 gap-y-1.5 pt-6 text-[9.5px] tracking-[0.12em] text-white/22 transition-all duration-500 group-hover:text-white/45">
-              {project.technologies.slice(0, wide ? 7 : 5).map((t) => (
+            <div className="mono mt-auto flex flex-wrap gap-x-3 gap-y-1.5 pr-11 pt-6 text-[9.5px] tracking-[0.12em] text-white/22 transition-all duration-500 group-hover:text-white/45">
+              {project.technologies.slice(0, 5).map((t) => (
                 <span key={t}>{t.toUpperCase()}</span>
               ))}
             </div>
