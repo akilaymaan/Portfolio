@@ -31,9 +31,15 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
-  // The hero doesn't cut — it recedes into the section below it.
-  const copyY = useTransform(scrollYProgress, [0, 1], ["0%", "38%"]);
+  // The hero doesn't cut — it recedes into the section below it. The copy's
+  // downward drift is bounded: at the original 38% it travelled further than
+  // the gap to the next section, landing the CTAs and the meta strip on top of
+  // the "What I Build" heading between roughly 1024px and 1280px, where the
+  // hero is shortest relative to its content. The fade curve is unchanged.
+  const copyY = useTransform(scrollYProgress, [0, 0.6], ["0%", "10%"]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.62], [1, 0]);
+  // Once it has faded out, the copy must not keep intercepting clicks.
+  const copyPointer = useTransform(copyOpacity, (v) => (v < 0.05 ? "none" : "auto"));
   const vizScale = useTransform(scrollYProgress, [0, 1], [1, 0.7]);
   const vizY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
   const vizOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
@@ -52,7 +58,11 @@ export default function Hero() {
         {/* ---------- copy ---------- */}
         <motion.div
           className="relative z-10 max-w-[42rem]"
-          style={{ y: s(copyY), opacity: s(copyOpacity) }}
+          style={{
+            y: s(copyY),
+            opacity: s(copyOpacity),
+            pointerEvents: s(copyPointer),
+          }}
         >
           <motion.div
             className="flex items-center gap-3"
