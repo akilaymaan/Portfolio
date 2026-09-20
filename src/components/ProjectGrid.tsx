@@ -1,94 +1,95 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { filters, projects, type Category } from "@/data/projects";
-import type { Project } from "@/data/projects";
+import {
+  filters,
+  projects,
+  type Category,
+  type Project,
+} from "@/data/projects";
 import { SectionHeader } from "./ui/SectionHeader";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
+import { usePrefersReducedMotion } from "./ThemeProvider";
 
 export default function ProjectGrid() {
+  const reduce = usePrefersReducedMotion();
   const [filter, setFilter] = useState<Category | "all">("all");
   const [open, setOpen] = useState<Project | null>(null);
-
+  const close = useCallback(() => setOpen(null), []);
   const shown = useMemo(
     () =>
       filter === "all"
         ? projects
-        : projects.filter((p) => p.category.includes(filter)),
-    [filter]
+        : projects.filter((project) => project.category.includes(filter)),
+    [filter],
+  );
+  const availableFilters = filters.filter(
+    (item) =>
+      item.id === "all" ||
+      projects.some((project) =>
+        project.category.includes(item.id as Category),
+      ),
   );
 
   return (
-    <section id="projects" className="relative z-10 scroll-mt-24 py-24 md:py-28">
+    <section id="projects">
       <div className="shell">
         <SectionHeader
-          label="The Archive"
-          align="split"
-          title="Selected builds"
-          lede="Seven additional builds across AI, Web3 and full-stack product work. Every one is open source — the descriptions come from what the repositories actually contain."
+          label="03 / Selected work"
+          title="Less talk. More shipped."
+          lede="A collection of experiments turned into working products. Each one is open source, with a problem to solve and a story behind the code."
         />
-
         {/* filters */}
-        <div
-          className="-mt-4 mb-12 flex flex-wrap gap-2"
-          role="group"
-          aria-label="Filter projects by category"
-        >
-          <LayoutGroup id="project-filters">
-            {filters.map((f) => {
-              const on = filter === f.id;
-              return (
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div
+            className="flex flex-wrap gap-1 rounded-xl border border-line-soft bg-card p-1"
+            role="group"
+            aria-label="Filter projects by category"
+          >
+            <LayoutGroup id="project-filters">
+              {availableFilters.map((item) => (
                 <button
-                  key={f.id}
+                  key={item.id}
                   type="button"
-                  onClick={() => setFilter(f.id)}
-                  data-cursor="hover"
-                  aria-pressed={on}
-                  className={`relative rounded-full px-4 py-2 text-[12px] transition-colors duration-300 ${
-                    on ? "text-white" : "text-white/40 hover:text-white/75"
-                  }`}
+                  onClick={() => setFilter(item.id)}
+                  aria-pressed={filter === item.id}
+                  className={`relative min-h-11 rounded-lg px-4 text-[12px] font-medium transition-colors ${filter === item.id ? "text-accent-ink" : "text-muted hover:text-ink"}`}
                 >
-                  {on && (
+                  {filter === item.id && (
                     <motion.span
                       layoutId="filter-pill"
-                      className="absolute inset-0 rounded-full border border-[#6e6bff]/45 bg-[#6e6bff]/12"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-lg bg-accent"
+                      transition={{ duration: reduce ? 0 : 0.25 }}
                     />
                   )}
-                  <span className="relative z-10">{f.label}</span>
+                  <span className="relative">{item.label}</span>
                 </button>
-              );
-            })}
-          </LayoutGroup>
+              ))}
+            </LayoutGroup>
+          </div>
+          <p aria-live="polite" className="mono text-[10px] text-muted">
+            {String(shown.length).padStart(2, "0")} projects
+          </p>
         </div>
-
         {/* grid */}
         <motion.div
-          layout
-          className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3"
+          layout={!reduce}
+          className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
-            {shown.map((p, i) => (
+            {shown.map((project) => (
               <ProjectCard
-                key={p.id}
-                project={p}
-                priority={i < 2}
-                onOpen={() => setOpen(p)}
+                key={project.id}
+                project={project}
+                onOpen={() => setOpen(project)}
               />
             ))}
           </AnimatePresence>
         </motion.div>
-
-        {shown.length === 0 && (
-          <p className="mono py-16 text-center text-[11px] tracking-[0.16em] text-white/25">
-            NO BUILDS IN THIS CATEGORY
-          </p>
-        )}
       </div>
-
-      <ProjectModal project={open} onClose={() => setOpen(null)} />
+      <ProjectModal project={open} onClose={close} />
     </section>
   );
 }

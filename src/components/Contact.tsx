@@ -1,130 +1,120 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { Github, Linkedin } from "./ui/BrandIcons";
 import { site } from "@/data/site";
-import { EASE, VIEWPORT_SOFT } from "@/lib/anim";
-import { MaskLine, Reveal } from "./ui/Reveal";
-import { Magnetic } from "./ui/Magnetic";
+import { Reveal } from "./ui/Reveal";
 
 export default function Contact() {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "center center"],
-  });
-  const glow = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const glowScale = useTransform(scrollYProgress, [0, 1], [0.7, 1]);
+  const [status, setStatus] = useState<"idle" | "copying" | "copied" | "error">(
+    "idle",
+  );
+  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (timeout.current) clearTimeout(timeout.current);
+    },
+    [],
+  );
+  const copyEmail = async () => {
+    if (timeout.current) clearTimeout(timeout.current);
+    setStatus("copying");
+    try {
+      await navigator.clipboard.writeText(site.email);
+      setStatus("copied");
+    } catch {
+      setStatus("error");
+    }
+    timeout.current = setTimeout(() => setStatus("idle"), 4000);
+  };
 
   return (
-    <section
-      id="contact"
-      ref={ref}
-      className="relative z-10 scroll-mt-24 overflow-hidden pb-24 pt-24 md:pb-28 md:pt-28"
-    >
-      {/* radial glow behind the CTA */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[70vw] w-[70vw] max-h-[720px] max-w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px]"
-        style={{
-          opacity: reduce ? 0.55 : glow,
-          scale: reduce ? 1 : glowScale,
-          background:
-            "radial-gradient(circle, rgba(110,107,255,0.22) 0%, rgba(167,139,250,0.09) 45%, transparent 70%)",
-        }}
-      />
-
-      <div className="shell relative text-center">
-        <h2 className="display mx-auto max-w-5xl text-[clamp(2.6rem,8vw,6.5rem)] text-white">
-          <MaskLine>Let&apos;s build</MaskLine>
-          <MaskLine delay={0.08}>
-            <span className="bg-gradient-to-r from-white via-white to-[#8f8dff]/70 bg-clip-text text-transparent">
-              something intelligent.
-            </span>
-          </MaskLine>
-        </h2>
-
-        <Reveal delay={0.2}>
-          <p className="mx-auto mt-8 max-w-lg text-[15px] leading-relaxed text-white/45 md:text-base">
-            AI systems. Automation. Web3 infrastructure. Let&apos;s turn the idea
-            into something real.
-          </p>
-        </Reveal>
-
-        {/* actions */}
-        <motion.div
-          className="mt-14 flex flex-wrap items-center justify-center gap-3"
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_SOFT}
-          transition={{ duration: 0.8, ease: EASE, delay: 0.24 }}
-        >
-          <Magnetic strength={0.32}>
-            <a
-              href={`mailto:${site.email}`}
-              data-cursor-label="EMAIL"
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-white px-7 py-3.5 text-[13px] font-medium text-[#050505]"
-            >
-              <span className="absolute inset-0 -translate-y-full bg-gradient-to-b from-[#8f8dff] to-[#6e6bff] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
-              <Mail
-                size={14}
-                className="relative z-10 transition-colors duration-300 group-hover:text-white"
-              />
-              <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
-                Email me
-              </span>
-              <ArrowUpRight
-                size={14}
-                className="relative z-10 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-white"
-              />
-            </a>
-          </Magnetic>
-
-          <Magnetic strength={0.32}>
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noreferrer"
-              data-cursor-label="GITHUB"
-              className="group inline-flex items-center gap-2.5 rounded-full border border-white/12 px-7 py-3.5 text-[13px] text-white/75 transition-all duration-300 hover:border-[#6e6bff]/55 hover:bg-[#6e6bff]/[0.08] hover:text-white"
-            >
-              <Github
-                size={14}
-                className="transition-transform duration-500 group-hover:rotate-[14deg]"
-              />
-              GitHub
-            </a>
-          </Magnetic>
-
-          <Magnetic strength={0.32}>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              data-cursor-label="LINKEDIN"
-              className="group inline-flex items-center gap-2.5 rounded-full border border-white/12 px-7 py-3.5 text-[13px] text-white/75 transition-all duration-300 hover:border-[#6e6bff]/55 hover:bg-[#6e6bff]/[0.08] hover:text-white"
-            >
-              <Linkedin
-                size={14}
-                className="transition-transform duration-500 group-hover:-rotate-[10deg]"
-              />
-              LinkedIn
-            </a>
-          </Magnetic>
-        </motion.div>
-
-        <Reveal delay={0.34}>
-          <a
-            href={`mailto:${site.email}`}
-            className="mono mt-12 inline-block text-[12px] tracking-[0.14em] text-white/30 transition-colors hover:text-white/70"
-          >
-            <span className="link-underline">
-              {site.email.toUpperCase()}
-            </span>
-          </a>
+    <section id="contact">
+      <div className="shell">
+        <Reveal>
+          <div className="contact-panel">
+            <div className="relative grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+              <div>
+                <p className="label flex items-center gap-3">
+                  <span className="status-dot" />
+                  Open to interesting builds
+                </p>
+                <h2 className="mt-6 text-[clamp(34px,4.8vw,60px)] font-medium leading-[1.07] tracking-[-0.055em]">
+                  Good things start
+                  <br />
+                  with <span className="text-accent">a conversation.</span>
+                </h2>
+                <p className="mt-5 max-w-md text-[14px] leading-[1.8] text-muted">
+                  Have an idea, a tricky problem, or a project that could use a
+                  builder? I&apos;d love to hear about it.
+                </p>
+                <a href={`mailto:${site.email}`} className="btn-primary mt-7">
+                  <Mail size={15} />
+                  Let&apos;s build something
+                  <ArrowUpRight size={15} />
+                </a>
+              </div>
+              <div className="min-w-0 rounded-2xl border border-line-soft bg-paper p-5 sm:p-7">
+                <span className="label">Drop a line</span>
+                <div className="mt-4 flex items-center gap-2">
+                  <a
+                    href={`mailto:${site.email}`}
+                    className="min-w-0 flex-1 break-all text-[15px] font-medium text-ink hover:text-accent"
+                  >
+                    {site.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    disabled={status === "copying"}
+                    aria-label="Copy email address"
+                    className="icon-button shrink-0"
+                  >
+                    {status === "copied" ? (
+                      <Check size={15} />
+                    ) : (
+                      <Copy size={15} />
+                    )}
+                  </button>
+                </div>
+                <p
+                  role="status"
+                  className="mt-2 min-h-8 text-[11px] leading-relaxed text-muted"
+                >
+                  {status === "copied"
+                    ? "Email copied to clipboard."
+                    : status === "error"
+                      ? "Couldn't copy. Use the email link or select the address above."
+                      : status === "copying"
+                        ? "Copying…"
+                        : "For collaborations, opportunities, or a quick hello."}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-5 border-t border-line-soft pt-5">
+                  <a
+                    href={site.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-10 items-center gap-2 text-xs text-muted hover:text-accent"
+                  >
+                    <Github size={15} />
+                    GitHub
+                    <ArrowUpRight size={12} />
+                  </a>
+                  <a
+                    href={site.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-10 items-center gap-2 text-xs text-muted hover:text-accent"
+                  >
+                    <Linkedin size={15} />
+                    LinkedIn
+                    <ArrowUpRight size={12} />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>

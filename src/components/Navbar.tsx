@@ -1,218 +1,207 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import { navSections, site } from "@/data/site";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useScroll } from "motion/react";
+import { ArrowUpRight, Code2, Menu, Moon, Sun, X } from "lucide-react";
+import { navSections } from "@/data/site";
 import { EASE } from "@/lib/anim";
+import { usePrefersReducedMotion, useTheme } from "./ThemeProvider";
 
 export default function Navbar() {
-  const reduce = useReducedMotion();
-  const [compact, setCompact] = useState(false);
-  const [active, setActive] = useState<string>("");
+  const reduce = usePrefersReducedMotion();
+  const { theme, toggleTheme } = useTheme();
+  const { scrollYProgress } = useScroll();
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const hrefFor = (id: string) => (onHome ? `#${id}` : `/#${id}`);
+  const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > 80);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const ids = navSections.map((s) => s.id);
-    const els = ids
-      .map((id) => document.getElementById(id))
-      .filter((e): e is HTMLElement => Boolean(e));
-    if (!els.length) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const hit = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (hit) setActive(hit.target.id);
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.2, 0.6] }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
+    const sections = navSections
+      .map(({ id }) => document.getElementById(id))
+      .filter((element): element is HTMLElement => Boolean(element));
+    let frame = 0;
+    const update = () => {
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atBottom
+        ? sections.at(-1)
+        : sections
+            .filter((element) => element.getBoundingClientRect().top <= 180)
+            .sort((a, b) => b.offsetTop - a.offsetTop)[0];
+      setActive(current?.id ?? "");
+      frame = 0;
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuRef.current?.focus();
+      }
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const media = window.matchMedia("(min-width: 768px)");
+    const onResize = () => {
+      if (media.matches) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    media.addEventListener("change", onResize);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+      media.removeEventListener("change", onResize);
     };
   }, [open]);
 
   return (
-    <>
-      <motion.header
-        className="fixed inset-x-0 top-0 z-[80]"
-        initial={reduce ? false : { y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: EASE, delay: reduce ? 0 : 1.5 }}
+    <header
+      ref={headerRef}
+      className="fixed inset-x-0 top-0 z-[80] border-b border-line-soft bg-paper/95 backdrop-blur-xl"
+    >
+      <nav
+        aria-label="Primary"
+        className="shell flex h-20 items-center justify-between gap-4"
       >
-        <motion.div
-          className="border-b border-white/[0.06] backdrop-blur-xl"
-          animate={{
-            backgroundColor: compact
-              ? "rgba(5,5,5,0.78)"
-              : "rgba(5,5,5,0.15)",
-            borderBottomColor: compact
-              ? "rgba(255,255,255,0.07)"
-              : "rgba(255,255,255,0)",
-          }}
-          transition={{ duration: 0.4, ease: EASE }}
+        <a
+          href={hrefFor("top")}
+          onClick={() => setOpen(false)}
+          className="group flex shrink-0 items-center gap-3"
+          aria-label="Akil Ayman — back to top"
         >
-          <motion.nav
-            aria-label="Primary"
-            className="shell flex items-center justify-between"
-            animate={{ height: compact ? 60 : 76 }}
-            transition={{ duration: 0.4, ease: EASE }}
-          >
-            <a
-              href="#top"
-              className="group flex items-center gap-2.5"
-              aria-label="Akil Ayman — back to top"
-            >
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inset-0 rounded-full bg-[#6e6bff] shadow-[0_0_10px_2px_rgba(110,107,255,0.6)]" />
-                {!reduce && (
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent text-accent-ink transition-transform group-hover:-rotate-6">
+            <Code2 size={19} />
+          </span>
+          <span className="text-[15px] font-semibold tracking-tight">
+            akil<span className="text-muted">.ayman</span>
+          </span>
+        </a>
+        <ul className="hidden items-center gap-1 md:flex">
+          {navSections.map((section) => (
+            <li key={section.id}>
+              <a
+                href={hrefFor(section.id)}
+                aria-current={active === section.id ? "location" : undefined}
+                className={`relative block rounded-lg px-4 py-3 text-[13px] transition-colors ${active === section.id ? "text-accent" : "text-muted hover:text-ink"}`}
+              >
+                {active === section.id && (
                   <motion.span
-                    className="absolute inset-0 rounded-full bg-[#6e6bff]"
-                    animate={{ scale: [1, 2.6, 1], opacity: [0.6, 0, 0.6] }}
-                    transition={{ duration: 2.8, repeat: Infinity, ease: "easeOut" }}
+                    layoutId="nav-active"
+                    className="absolute inset-0 rounded-lg bg-surface"
+                    transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}
                   />
                 )}
-              </span>
-              <span className="mono text-[12px] font-medium tracking-[0.2em] text-white/85 transition-colors group-hover:text-white">
-                AKIL AYMAN
-              </span>
-            </a>
-
-            {/* desktop links */}
-            <ul className="hidden items-center gap-1 md:flex">
-              {navSections.map((s) => (
-                <li key={s.id}>
-                  <a
-                    href={`#${s.id}`}
-                    data-cursor="hover"
-                    className="relative block px-3.5 py-2 text-[13px] text-white/50 transition-colors hover:text-white"
-                    aria-current={active === s.id ? "true" : undefined}
-                  >
-                    {s.label}
-                    {active === s.id && (
-                      <motion.span
-                        layoutId="nav-dot"
-                        className="absolute inset-x-3.5 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-[#6e6bff] to-transparent"
-                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      />
-                    )}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex items-center gap-3">
-              <a
-                href="#contact"
-                data-cursor="hover"
-                className="group hidden items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-[12px] text-white/80 transition-all hover:border-[#6e6bff]/55 hover:bg-[#6e6bff]/10 hover:text-white md:inline-flex"
-              >
-                Let&apos;s Talk
-                <ArrowUpRight
-                  size={13}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
+                <span className="relative">{section.label}</span>
               </a>
-
-              <button
-                type="button"
-                onClick={() => setOpen((v) => !v)}
-                aria-expanded={open}
-                aria-label={open ? "Close menu" : "Open menu"}
-                className="relative z-[110] flex h-9 w-9 flex-col items-center justify-center gap-[5px] md:hidden"
-              >
+            </li>
+          ))}
+          <li>
+            <Link
+              href="/cv"
+              aria-current={pathname === "/cv" ? "page" : undefined}
+              className={`relative block rounded-lg px-4 py-3 text-[13px] transition-colors ${pathname === "/cv" ? "text-accent" : "text-muted hover:text-ink"}`}
+            >
+              {pathname === "/cv" && (
                 <motion.span
-                  className="block h-px w-5 bg-white"
-                  animate={open ? { rotate: 45, y: 3 } : { rotate: 0, y: 0 }}
-                  transition={{ duration: 0.3, ease: EASE }}
+                  layoutId="nav-active"
+                  className="absolute inset-0 rounded-lg bg-surface"
+                  transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}
                 />
-                <motion.span
-                  className="block h-px w-5 bg-white"
-                  animate={open ? { rotate: -45, y: -3 } : { rotate: 0, y: 0 }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                />
-              </button>
-            </div>
-          </motion.nav>
-        </motion.div>
-      </motion.header>
-
-      {/* mobile fullscreen menu */}
+              )}
+              <span className="relative">CV</span>
+            </Link>
+          </li>
+        </ul>
+        <div className="flex items-center gap-2">
+          <a
+            href={hrefFor("contact")}
+            className="mr-2 hidden items-center gap-2 text-[13px] font-medium text-ink lg:inline-flex"
+          >
+            Let&apos;s talk <ArrowUpRight size={14} />
+          </a>
+          <button
+            type="button"
+            className="icon-button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          >
+            <Moon size={17} className="theme-moon" />
+            <Sun size={17} className="theme-sun" />
+          </button>
+          <button
+            ref={menuRef}
+            type="button"
+            onClick={() => setOpen(!open)}
+            className="icon-button md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </nav>
       <AnimatePresence>
         {open && (
-          <motion.div
-            className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#050505]/97 px-[var(--gutter)] pb-12 pt-28 backdrop-blur-2xl md:hidden"
-            initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-            exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.55, ease: EASE }}
+          <motion.nav
+            id="mobile-navigation"
+            aria-label="Mobile"
+            className="absolute inset-x-0 top-full border-b border-line bg-paper p-5 shadow-lg md:hidden"
+            initial={{ opacity: 0, y: reduce ? 0 : -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: reduce ? 0 : -8 }}
+            transition={{ duration: reduce ? 0 : 0.18 }}
           >
-            <ul className="flex flex-col gap-1">
-              {navSections.map((s, i) => (
-                <li key={s.id} className="overflow-hidden">
-                  <motion.a
-                    href={`#${s.id}`}
-                    onClick={() => setOpen(false)}
-                    className="flex items-baseline gap-4 py-2.5 text-[clamp(2rem,10vw,3rem)] font-medium tracking-[-0.03em] text-white/90"
-                    initial={{ y: "110%" }}
-                    animate={{ y: "0%" }}
-                    exit={{ y: "110%" }}
-                    transition={{ duration: 0.6, ease: EASE, delay: 0.06 + i * 0.05 }}
-                  >
-                    <span className="mono text-[11px] text-[#6e6bff]">
-                      0{i + 1}
-                    </span>
-                    {s.label}
-                  </motion.a>
-                </li>
-              ))}
-            </ul>
-
-            <motion.div
-              className="flex flex-col gap-5"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ delay: 0.3, duration: 0.5, ease: EASE }}
-            >
+            {navSections.map((section, index) => (
               <a
-                href="#contact"
+                key={section.id}
+                href={hrefFor(section.id)}
                 onClick={() => setOpen(false)}
-                className="inline-flex w-full items-center justify-between rounded-full border border-[#6e6bff]/40 bg-[#6e6bff]/10 px-6 py-4 text-sm text-white"
+                className="flex items-center justify-between rounded-lg px-4 py-4 text-base text-ink hover:bg-surface"
               >
-                Let&apos;s Talk
-                <ArrowUpRight size={16} />
+                {section.label}
+                <span className="mono text-xs text-muted">0{index + 1}</span>
               </a>
-              <div className="mono flex flex-wrap gap-x-5 gap-y-2 text-[11px] tracking-[0.14em] text-white/35">
-                <a href={site.github} target="_blank" rel="noreferrer">
-                  GITHUB
-                </a>
-                <a href={site.linkedin} target="_blank" rel="noreferrer">
-                  LINKEDIN
-                </a>
-                <a href={`mailto:${site.email}`}>EMAIL</a>
-              </div>
-            </motion.div>
-          </motion.div>
+            ))}
+            <Link
+              href="/cv"
+              onClick={() => setOpen(false)}
+              aria-current={pathname === "/cv" ? "page" : undefined}
+              className="flex items-center justify-between rounded-lg px-4 py-4 text-base text-ink hover:bg-surface"
+            >
+              CV
+              <span className="mono text-xs text-muted">
+                0{navSections.length + 1}
+              </span>
+            </Link>
+          </motion.nav>
         )}
       </AnimatePresence>
-    </>
+      <motion.div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-accent"
+        style={{ scaleX: scrollYProgress }}
+      />
+    </header>
   );
 }

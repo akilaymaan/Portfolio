@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { usePrefersReducedMotion } from "../ThemeProvider";
 import type { ReactNode } from "react";
 import { EASE, VIEWPORT_SOFT } from "@/lib/anim";
 
@@ -14,13 +15,14 @@ export function MaskLine({
   delay?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   // The observer has to sit on the clipping wrapper: an IntersectionObserver on
   // the inner span never fires, because the ancestor's overflow clips it out.
+  if (reduce) return <span className={`block ${className}`}>{children}</span>;
   return (
     <motion.span
       className={`block overflow-hidden ${className}`}
-      initial="hidden"
+      initial={reduce ? false : "hidden"}
       whileInView="show"
       viewport={VIEWPORT_SOFT}
     >
@@ -31,7 +33,11 @@ export function MaskLine({
             ? { hidden: { opacity: 0 }, show: { opacity: 1 } }
             : { hidden: { y: "110%" }, show: { y: "0%" } }
         }
-        transition={{ duration: 1, ease: EASE, delay }}
+        transition={{
+          duration: reduce ? 0 : 0.7,
+          ease: EASE,
+          delay: reduce ? 0 : delay,
+        }}
       >
         {children}
       </motion.span>
@@ -53,15 +59,23 @@ export function Reveal({
   className?: string;
   as?: "div" | "li" | "section" | "span" | "p";
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const M = motion[as] as typeof motion.div;
+  if (reduce) {
+    const Tag = as;
+    return <Tag className={className}>{children}</Tag>;
+  }
   return (
     <M
       className={className}
-      initial={{ opacity: 0, y: reduce ? 0 : y }}
+      initial={reduce ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_SOFT}
-      transition={{ duration: 0.8, ease: EASE, delay }}
+      transition={{
+        duration: reduce ? 0 : 0.65,
+        ease: EASE,
+        delay: reduce ? 0 : delay,
+      }}
     >
       {children}
     </M>
@@ -70,13 +84,14 @@ export function Reveal({
 
 /** A hairline that draws itself horizontally into view. */
 export function DrawLine({ className = "" }: { className?: string }) {
+  const reduce = usePrefersReducedMotion();
   return (
     <motion.div
-      className={`h-px w-full origin-left bg-white/10 ${className}`}
-      initial={{ scaleX: 0 }}
+      className={`h-px w-full origin-left bg-line-soft ${className}`}
+      initial={reduce ? false : { scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={VIEWPORT_SOFT}
-      transition={{ duration: 1.1, ease: EASE }}
+      transition={{ duration: reduce ? 0 : 0.8, ease: EASE }}
     />
   );
 }

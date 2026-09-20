@@ -1,13 +1,10 @@
-import PageLoader from "@/components/PageLoader";
-import Cursor from "@/components/Cursor";
-import Background from "@/components/Background";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import BuildsSection from "@/components/BuildsSection";
+import ObsiLoomSection from "@/components/ObsiLoomSection";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
+import BuildsSection from "@/components/BuildsSection";
 import NebulaCaseStudy from "@/components/NebulaCaseStudy";
 import ProjectGrid from "@/components/ProjectGrid";
-import ObsiLoomSection from "@/components/ObsiLoomSection";
 import TechStack from "@/components/TechStack";
 import Achievements from "@/components/Achievements";
 import Certificates from "@/components/Certificates";
@@ -17,22 +14,18 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
-      <PageLoader />
-      <Background />
-      <Cursor />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
       <Navbar />
 
-      <main id="main">
-        {/* AI → Automation → Products → Web3 → ZK → Infrastructure */}
+      <main id="main" tabIndex={-1}>
         <Hero />
         <BuildsSection />
-        <ExperienceTimeline />
-        <ObsiLoomSection />
         <NebulaCaseStudy />
         <ProjectGrid />
+        <ObsiLoomSection />
+        <ExperienceTimeline />
         <TechStack />
         <Achievements />
         <Certificates />

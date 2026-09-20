@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/data/site";
 
-export const alt = "Akil Ayman — AI Engineer, AI Automation Builder & Web3 Developer";
+export const alt =
+  "Akil Ayman — AI Engineer, AI Automation Builder & Web3 Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,7 +17,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           gap: 48,
-          background: "#050505",
+          background: "#101413",
           padding: "76px 84px",
           color: "white",
           fontFamily: "sans-serif",
@@ -32,7 +33,7 @@ export default function OpengraphImage() {
             height: 720,
             borderRadius: 999,
             background:
-              "radial-gradient(circle, rgba(110,107,255,0.42) 0%, rgba(110,107,255,0) 68%)",
+              "radial-gradient(circle, rgba(182,237,184,0.16) 0%, rgba(182,237,184,0) 68%)",
           }}
         />
 
@@ -42,7 +43,7 @@ export default function OpengraphImage() {
               width: 10,
               height: 10,
               borderRadius: 999,
-              background: "#6e6bff",
+              background: "#b6edb8",
             }}
           />
           <div
@@ -68,7 +69,7 @@ export default function OpengraphImage() {
             }}
           >
             <div style={{ display: "flex" }}>{site.headline[0]}</div>
-            <div style={{ display: "flex", color: "rgba(255,255,255,0.5)" }}>
+            <div style={{ display: "flex", color: "#b6edb8" }}>
               {site.headline[1]}
             </div>
           </div>

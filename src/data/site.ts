@@ -9,16 +9,16 @@ export const site = {
   github: "https://github.com/akilaymaan",
   linkedin: "https://linkedin.com/in/akilayman",
   website: "https://akilaymaan.me",
-  headline: ["Building intelligent systems", "that actually ship."],
+  headline: ["Intelligent systems.", "Real-world impact."],
   sub: "AI agents, automation systems, full-stack products, and verifiable Web3 infrastructure.",
+  bio: "AI engineer and builder working across AI agents, automation systems, full-stack applications, Stellar, zero-knowledge systems, and verifiable Web3 infrastructure.",
 } as const;
 
 export const navSections = [
   { id: "build", label: "About" },
+  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "nebula", label: "Projects" },
-  { id: "achievements", label: "Achievements" },
-  { id: "certificates", label: "Certificates" },
+  { id: "contact", label: "Contact" },
 ] as const;
 
 export const education = {

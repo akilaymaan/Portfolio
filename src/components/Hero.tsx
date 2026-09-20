@@ -1,223 +1,288 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { ArrowDown, MapPin } from "lucide-react";
+import { useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
+import { usePrefersReducedMotion } from "./ThemeProvider";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Check,
+  Code2,
+  GitBranch,
+  MapPin,
+  Terminal,
+} from "lucide-react";
 import { Github } from "./ui/BrandIcons";
 import { site } from "@/data/site";
+import { projects } from "@/data/projects";
+import { certificates } from "@/data/certificates";
 import { EASE } from "@/lib/anim";
-import SystemVisualization from "./SystemVisualization";
-import { Magnetic } from "./ui/Magnetic";
 
-const BASE = 1.55; // waits out the loader
+const snippets = {
+  agents: {
+    file: "agent.config.ts",
+    tag: "AI / AUTOMATION",
+    lines: [
+      "const agent = createAgent({",
+      '  name: "business-assistant",',
+      '  model: "reasoning",',
+      '  context: ["retrieval", "memory"],',
+      "  tools: [",
+      '    "search", "crm", "workflows"',
+      "  ],",
+      '  onUncertainty: "ask-human",',
+      "});",
+      "",
+      "await agent.run(task);",
+    ],
+    footer: "Context → reasoning → action",
+  },
+  stellar: {
+    file: "nebula.pipeline.ts",
+    tag: "WEB3 / VERIFIABLE COMPUTE",
+    lines: [
+      "const job = await submit(input);",
+      "",
+      "const receipt = await zkVM.prove({",
+      "  program: job.program,",
+      "  privateInput: job.input,",
+      "});",
+      "",
+      "await soroban.verify({",
+      "  proof: receipt.proof,",
+      "  digest: receipt.digest,",
+      "});",
+    ],
+    footer: "Compute off-chain. Verify on-chain.",
+  },
+};
+
+const glance = [
+  {
+    n: String(projects.length + 1).padStart(2, "0"),
+    label: "Open-source projects",
+    meta: "AI, Web3 & full-stack",
+  },
+  {
+    n: "Founder",
+    label: "Building ObsiLoom",
+    meta: "AI automation for businesses",
+  },
+  {
+    n: "Winner",
+    label: "Stellar BuildStation",
+    meta: "Web3 hackathon · Kozhikode",
+  },
+  {
+    n: String(certificates.length).padStart(2, "0"),
+    label: "IBM credentials",
+    meta: "Learning, applied",
+  },
+];
 
 export default function Hero() {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLElement>(null);
-
-  // Below lg the hero is taller than the viewport, so the scroll-out would
-  // empty it while it is still on screen. Keep the recede for lg and up.
-  const [wide, setWide] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const sync = () => setWide(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
+  const reduce = usePrefersReducedMotion();
+  const [focus, setFocus] = useState<keyof typeof snippets>("agents");
+  const snippet = snippets[focus];
+  const rise = (delay: number) => ({
+    initial: reduce ? (false as const) : { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: reduce ? 0 : 0.75,
+      ease: EASE,
+      delay: reduce ? 0 : delay,
+    },
   });
 
-  // The hero doesn't cut — it recedes into the section below it. The copy's
-  // downward drift is bounded: at the original 38% it travelled further than
-  // the gap to the next section, landing the CTAs and the meta strip on top of
-  // the "What I Build" heading between roughly 1024px and 1280px, where the
-  // hero is shortest relative to its content. The fade curve is unchanged.
-  const copyY = useTransform(scrollYProgress, [0, 0.6], ["0%", "10%"]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.62], [1, 0]);
-  // Once it has faded out, the copy must not keep intercepting clicks.
-  const copyPointer = useTransform(copyOpacity, (v) => (v < 0.05 ? "none" : "auto"));
-  const vizScale = useTransform(scrollYProgress, [0, 1], [1, 0.7]);
-  const vizY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const vizOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const vizBlur = useTransform(scrollYProgress, [0, 0.9], ["blur(0px)", "blur(6px)"]);
-
-  /** Drops a scroll-linked value when it shouldn't apply. */
-  const s = <T,>(v: T) => (reduce || !wide ? undefined : v);
-
   return (
-    <section
-      id="top"
-      ref={ref}
-      className="relative z-10 min-h-[100svh] pb-16 pt-[calc(var(--nav-h)+3rem)] md:pb-20 lg:pb-0"
-    >
-      <div className="shell grid items-center gap-14 lg:min-h-[calc(100svh-var(--nav-h)-3rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-8">
-        {/* ---------- copy ---------- */}
-        <motion.div
-          className="relative z-10 max-w-[42rem]"
-          style={{
-            y: s(copyY),
-            opacity: s(copyOpacity),
-            pointerEvents: s(copyPointer),
-          }}
-        >
-          <motion.div
-            className="flex items-center gap-3"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE, delay: BASE }}
-          >
-            <span className="h-px w-8 bg-gradient-to-r from-[#6e6bff] to-transparent" />
-            <span className="label text-white/45">{site.eyebrow}</span>
-          </motion.div>
+    <section id="top" className="hero-section">
+      <div className="shell">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+          <div className="min-w-0">
+            <motion.div className="mb-7 flex items-center gap-3" {...rise(0)}>
+              <Image
+                src="/profile.jpg"
+                alt="Akil Ayman"
+                width={44}
+                height={44}
+                priority
+                className="h-11 w-11 rounded-full border border-line object-cover grayscale"
+              />
+              <div>
+                <p className="text-sm font-medium">
+                  Hey, I&apos;m {site.name}.
+                </p>
+                <p className="mono mt-1 text-[10px] uppercase tracking-widest text-muted">
+                  Engineer. Builder. Founder.
+                </p>
+              </div>
+            </motion.div>
+            <motion.h1 className="hero-title text-ink" {...rise(0.08)}>
+              {site.headline[0]}
+              <br />
+              <span className="text-accent">{site.headline[1]}</span>
+            </motion.h1>
+            <motion.p
+              className="mt-7 max-w-[470px] text-[16px] leading-[1.8] text-muted"
+              {...rise(0.16)}
+            >
+              I build AI agents, thoughtful products, and verifiable Web3
+              infrastructure. From the first idea to the last API call — I like
+              making things work.
+            </motion.p>
 
-          <h1 className="display mt-7 text-[clamp(2.75rem,7.6vw,5.6rem)] text-white">
-            {site.headline.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.06em]">
-                <motion.span
-                  className="block will-change-transform"
-                  initial={reduce ? { opacity: 0 } : { y: "110%" }}
-                  animate={reduce ? { opacity: 1 } : { y: "0%" }}
-                  transition={{
-                    duration: 1.05,
-                    ease: EASE,
-                    delay: BASE + 0.08 + i * 0.09,
-                  }}
-                >
-                  {i === 1 ? (
-                    <span className="bg-gradient-to-r from-white via-white to-white/45 bg-clip-text text-transparent">
-                      {line}
-                    </span>
-                  ) : (
-                    line
-                  )}
-                </motion.span>
+            {/* meta */}
+            <motion.div
+              className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[12px] text-muted"
+              {...rise(0.22)}
+            >
+              <span className="inline-flex items-center gap-2">
+                <span className="status-dot" />
+                Open to interesting builds
               </span>
-            ))}
-          </h1>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin size={12} />
+                {site.location}
+              </span>
+            </motion.div>
 
-          <motion.p
-            className="mt-8 max-w-lg text-[15px] leading-relaxed text-white/45 md:text-[16px]"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: BASE + 0.34 }}
-          >
-            {site.sub}
-          </motion.p>
-
-          {/* CTAs */}
-          <motion.div
-            className="mt-11 flex flex-wrap items-center gap-3"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: BASE + 0.44 }}
-          >
-            <Magnetic strength={0.28}>
-              <a
-                href="#nebula"
-                data-cursor="hover"
-                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-white px-6 py-3 text-[13px] font-medium text-[#050505] transition-colors"
-              >
-                <span className="absolute inset-0 -translate-y-full bg-gradient-to-b from-[#8f8dff] to-[#6e6bff] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
-                <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
-                  View Projects
-                </span>
-                <ArrowDown
-                  size={14}
-                  className="relative z-10 transition-all duration-300 group-hover:translate-y-0.5 group-hover:text-white"
-                />
+            {/* actions */}
+            <motion.div
+              className="mt-8 flex flex-wrap items-center gap-3"
+              {...rise(0.28)}
+            >
+              <a href="#projects" className="btn-primary">
+                Explore my work <ArrowDown size={15} />
               </a>
-            </Magnetic>
-
-            <Magnetic strength={0.28}>
               <a
                 href={site.github}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor-label="GITHUB"
-                className="group inline-flex items-center gap-2.5 rounded-full border border-white/12 px-6 py-3 text-[13px] text-white/75 transition-all duration-300 hover:border-[#6e6bff]/55 hover:bg-[#6e6bff]/[0.08] hover:text-white"
+                className="btn-secondary"
               >
-                <Github
-                  size={14}
-                  className="transition-transform duration-500 group-hover:rotate-[14deg]"
-                />
-                GitHub
+                <Github size={15} />
+                GitHub <ArrowUpRight size={13} />
               </a>
-            </Magnetic>
-          </motion.div>
-
-          {/* meta strip */}
-          <motion.div
-            className="mono mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 text-[11px] tracking-[0.14em] text-white/30"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.9, ease: EASE, delay: BASE + 0.6 }}
-          >
-            <span className="inline-flex items-center gap-2">
-              <MapPin size={11} className="text-white/25" />
-              {site.location.toUpperCase()}
-            </span>
-            <span className="inline-flex items-center gap-2.5">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inset-0 rounded-full bg-emerald-400" />
-                {!reduce && (
-                  <motion.span
-                    className="absolute inset-0 rounded-full bg-emerald-400"
-                    animate={{ scale: [1, 2.8, 1], opacity: [0.7, 0, 0.7] }}
-                    transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut" }}
-                  />
-                )}
-              </span>
-              {site.availability.toUpperCase()}
-            </span>
-          </motion.div>
-        </motion.div>
-
-        {/* ---------- visualization ---------- */}
-        <motion.div
-          className="relative -mx-2 sm:mx-0 lg:-mr-6"
-          style={{
-            scale: s(vizScale),
-            y: s(vizY),
-            opacity: s(vizOpacity),
-            filter: s(vizBlur),
-          }}
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.3, ease: EASE, delay: BASE + 0.15 }}
-        >
-          <div className="mono mb-3 flex items-center justify-between px-1 text-[10px] tracking-[0.18em] text-white/20">
-            <span>SYSTEM MAP</span>
-            <span className="hidden sm:inline">v2026.1</span>
+            </motion.div>
           </div>
-          <SystemVisualization />
+
+          <motion.div
+            className="relative min-w-0 pb-3 pr-3 lg:pt-8"
+            {...rise(0.3)}
+          >
+            <div className="hero-code card">
+              <div className="flex items-center justify-between gap-3 border-b border-line-soft px-5 py-4">
+                <div className="flex gap-1.5" aria-hidden>
+                  <span className="h-2 w-2 rounded-full bg-muted/40" />
+                  <span className="h-2 w-2 rounded-full bg-muted/25" />
+                  <span className="h-2 w-2 rounded-full bg-accent/65" />
+                </div>
+                <span className="mono text-[10px] text-muted">
+                  {snippet.file}
+                </span>
+                <Code2 size={14} className="text-muted" />
+              </div>
+              <div
+                className="flex items-center gap-1 border-b border-line-soft px-4 py-2"
+                role="group"
+                aria-label="Explore engineering focus"
+              >
+                {(
+                  [
+                    ["agents", "AI agents"],
+                    ["stellar", "Web3 systems"],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setFocus(key)}
+                    aria-pressed={focus === key}
+                    className={`rounded-md px-3 py-2.5 text-[11px] font-medium transition-colors ${focus === key ? "bg-surface text-accent" : "text-muted hover:text-ink"}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <div className="overflow-x-auto px-4 py-6 sm:px-5">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={focus}
+                    initial={{ opacity: 0, y: reduce ? 0 : 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: reduce ? 0 : -6 }}
+                    transition={{ duration: reduce ? 0 : 0.18 }}
+                  >
+                    <pre
+                      className="mono text-[10px] sm:text-[12px]"
+                      aria-label={`${snippet.tag} illustrative code`}
+                    >
+                      <code>
+                        {snippet.lines.map((line, index) => (
+                          <span key={index} className="code-line">
+                            <span aria-hidden>{index + 1}</span>
+                            <span
+                              className={
+                                line.includes('"')
+                                  ? "text-accent"
+                                  : "text-ink/85"
+                              }
+                            >
+                              {line || " "}
+                            </span>
+                            {"\n"}
+                          </span>
+                        ))}
+                      </code>
+                    </pre>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+              <div className="mx-4 mb-4 rounded-lg border border-line-soft bg-paper p-4 sm:mx-5 sm:mb-5">
+                <p className="mono flex items-center gap-2 text-[10px] text-muted">
+                  <Terminal size={12} />
+                  ENGINEERING BLUEPRINT{" "}
+                  <span className="code-cursor ml-auto" aria-hidden />
+                </p>
+                <p className="mt-3 flex items-center gap-2 text-[11px] text-accent">
+                  <Check size={12} />
+                  {snippet.footer}
+                </p>
+              </div>
+              <div className="mono flex items-center justify-between rounded-b-[20px] border-t border-line-soft px-5 py-3 text-[9px] text-muted">
+                <span className="flex items-center gap-1.5">
+                  <GitBranch size={11} />
+                  main
+                </span>
+                <span>BUILT WITH INTENT</span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* at a glance */}
+        <motion.div
+          className="mt-16 grid grid-cols-2 gap-y-7 border-y border-line-soft py-7 md:mt-20 md:grid-cols-4"
+          {...rise(0.4)}
+        >
+          {glance.map((stat, index) => (
+            <div
+              key={stat.label}
+              className={`px-3 first:pl-0 sm:px-6 ${index > 0 ? "md:border-l md:border-line-soft" : ""}`}
+            >
+              <p className="text-[26px] font-medium tracking-[-0.04em] text-ink sm:text-[30px]">
+                {stat.n}
+                <span className="text-accent">.</span>
+              </p>
+              <p className="mt-2 text-[12px] font-medium">{stat.label}</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-muted">
+                {stat.meta}
+              </p>
+            </div>
+          ))}
         </motion.div>
       </div>
-
-      {/* scroll cue */}
-      <motion.div
-        className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        style={{ opacity: s(copyOpacity) }}
-        transition={{ duration: 1, delay: BASE + 0.8 }}
-      >
-        <span className="mono text-[9px] tracking-[0.24em] text-white/20">
-          SCROLL
-        </span>
-        <div className="relative h-9 w-px overflow-hidden bg-white/10">
-          {!reduce && (
-            <motion.div
-              className="absolute inset-x-0 h-3 bg-gradient-to-b from-transparent via-[#6e6bff] to-transparent"
-              animate={{ y: ["-100%", "300%"] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-            />
-          )}
-        </div>
-      </motion.div>
     </section>
   );
 }

@@ -1,14 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { MaskLine, Reveal, DrawLine } from "./Reveal";
+import { MaskLine, Reveal } from "./Reveal";
 
 export function SectionHeader({
   index,
   label,
   title,
   lede,
-  align = "left",
 }: {
   index?: string;
   label: string;
@@ -17,40 +16,28 @@ export function SectionHeader({
   align?: "left" | "split";
 }) {
   return (
-    <header className="mb-14 md:mb-20">
-      <Reveal>
-        <div className="flex items-center gap-4">
-          {index && (
-            <span className="mono text-[11px] tracking-[0.2em] text-white/25">
-              {index}
-            </span>
-          )}
+    <header className="mb-9 md:mb-12">
+      <Reveal y={10}>
+        <div className="flex items-center gap-3">
+          <span className="h-1.5 w-1.5 rounded-sm bg-accent" aria-hidden />
           <span className="label">{label}</span>
-          <span className="h-px flex-1 bg-white/8" aria-hidden />
+          <span className="ml-2 h-px flex-1 bg-line-soft" aria-hidden />
+          {index && (
+            <span className="mono text-[10px] text-muted">{index}</span>
+          )}
         </div>
       </Reveal>
-
-      <div
-        className={
-          align === "split"
-            ? "mt-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end"
-            : "mt-8"
-        }
-      >
-        <h2 className="display text-[clamp(2.4rem,6.5vw,5rem)] text-white">
+      <div className="mt-6 grid gap-5 md:grid-cols-[1.1fr_0.9fr] md:items-end md:gap-14">
+        <h2 className="section-heading text-ink">
           <MaskLine>{title}</MaskLine>
         </h2>
         {lede && (
-          <Reveal delay={0.12}>
-            <p className="max-w-xl text-[15px] leading-relaxed text-white/45 md:text-base">
+          <Reveal delay={0.08}>
+            <p className="max-w-xl text-[14px] leading-[1.8] text-muted">
               {lede}
             </p>
           </Reveal>
         )}
-      </div>
-
-      <div className="mt-10">
-        <DrawLine />
       </div>
     </header>
   );

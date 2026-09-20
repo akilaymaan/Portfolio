@@ -1,57 +1,53 @@
-"use client";
-
-import { Mail } from "lucide-react";
-import { Github, Linkedin } from "./ui/BrandIcons";
+import { ArrowUp, Code2 } from "lucide-react";
 import { site } from "@/data/site";
-import { DrawLine } from "./ui/Reveal";
 
 const links = [
-  { label: "GitHub", href: site.github, Icon: Github, cursor: "GITHUB" },
-  { label: "LinkedIn", href: site.linkedin, Icon: Linkedin, cursor: "LINKEDIN" },
-  { label: "Email", href: `mailto:${site.email}`, Icon: Mail, cursor: "EMAIL" },
+  { label: "CV", href: "/cv" },
+  { label: "GitHub", href: site.github },
+  { label: "LinkedIn", href: site.linkedin },
+  { label: "Email", href: `mailto:${site.email}` },
 ];
 
 export default function Footer() {
   return (
-    <footer className="relative z-10">
-      <div className="shell pb-12 pt-4">
-        <DrawLine />
-        <div className="flex flex-col gap-10 pt-10 md:flex-row md:items-start md:justify-between">
+    <footer className="border-t border-line-soft">
+      <div className="shell">
+        <div className="flex flex-wrap items-center justify-between gap-6 py-8">
           <div>
-            <p className="mono text-[12px] tracking-[0.2em] text-white/80">
-              AKIL AYMAN
+            <p className="flex items-center gap-2 text-sm font-medium">
+              <Code2 size={17} className="text-accent" />
+              {site.name}
             </p>
-            <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-white/35">
-              AI Engineer · AI Automation Builder · Web3 Developer
-            </p>
-            <p className="mono mt-2 text-[11px] tracking-[0.14em] text-white/25">
-              {site.location.toUpperCase()}
+            <p className="mt-2 text-xs text-muted">
+              Built with care, from {site.location}.
             </p>
           </div>
-
-          <nav aria-label="Footer" className="flex flex-col gap-3">
-            {links.map(({ label, href, Icon, cursor }) => (
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap items-center gap-5"
+          >
+            {links.map(({ label, href }) => (
               <a
                 key={label}
                 href={href}
-                target={href.startsWith("mailto") ? undefined : "_blank"}
-                rel="noreferrer"
-                data-cursor-label={cursor}
-                className="group flex items-center gap-2.5 text-[13px] text-white/45 transition-colors hover:text-white"
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noreferrer" : undefined}
+                className="inline-flex min-h-11 items-center text-xs text-muted hover:text-accent"
               >
-                <Icon
-                  size={14}
-                  className="text-white/25 transition-colors group-hover:text-[#8f8dff]"
-                />
                 <span className="link-underline">{label}</span>
               </a>
             ))}
+            <a href="#top" className="icon-button" aria-label="Back to top">
+              <ArrowUp size={16} />
+            </a>
           </nav>
         </div>
-
-        <p className="mono mt-14 text-[10px] tracking-[0.18em] text-white/20">
-          © 2026 AKIL AYMAN
-        </p>
+        <div className="mono flex flex-wrap justify-between gap-3 border-t border-line-soft py-5 text-[9px] uppercase tracking-widest text-muted">
+          <p>
+            © {new Date().getFullYear()} {site.name}
+          </p>
+          <p>Thoughtfully built with Next.js & TypeScript</p>
+        </div>
       </div>
     </footer>
   );
