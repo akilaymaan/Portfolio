@@ -9,7 +9,7 @@ export default function ExperienceTimeline() {
     <section id="experience">
       <div className="shell">
         <SectionHeader
-          label="04 / Experience"
+          label="01 / Experience"
           title="Learning by building. Growing by doing."
           lede="From applied AI in energy and agriculture to building my own automation venture — each role adds a different perspective."
         />

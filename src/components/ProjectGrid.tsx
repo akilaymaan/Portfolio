@@ -37,7 +37,7 @@ export default function ProjectGrid() {
     <section id="projects">
       <div className="shell">
         <SectionHeader
-          label="02 / Selected work"
+          label="03 / Selected work"
           title="Less talk. More shipped."
           lede="A collection of experiments turned into working products. Each one is open source, with a problem to solve and a story behind the code."
         />

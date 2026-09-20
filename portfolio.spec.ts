@@ -201,10 +201,6 @@ test("hero, case study disclosure, and copy email interactions work", async ({
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
-  await page.getByRole("button", { name: "Web3 systems" }).click();
-  await expect(page.getByText("nebula.pipeline.ts")).toBeVisible();
-  await page.getByRole("button", { name: "AI agents", exact: true }).click();
-  await expect(page.getByText("agent.config.ts")).toBeVisible();
   await page.locator("#nebula summary").click();
   await expect(page.locator("#nebula details")).toHaveAttribute("open", "");
   await expect(

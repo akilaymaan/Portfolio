@@ -20,7 +20,7 @@ export default function ObsiLoomSection() {
     <section id="obsiloom" className="border-y border-line-soft bg-surface/40">
       <div className="shell">
         <SectionHeader
-          label="03 / Currently building"
+          label="04 / Currently building"
           title="ObsiLoom. Less busywork. More possibility."
           lede="My AI automation venture. Custom agents and intelligent workflows that take repeated business processes off people's desks."
         />

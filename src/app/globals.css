@@ -282,46 +282,6 @@ main > section:not(:first-child) {
     font-weight: 500;
     letter-spacing: -0.065em;
   }
-  .hero-code {
-    position: relative;
-    box-shadow: 0 24px 70px -25px rgb(0 0 0 / 25%);
-  }
-  .hero-code::before {
-    content: "";
-    position: absolute;
-    inset: 14px -12px -14px 12px;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: var(--surface);
-    z-index: -1;
-    transform: rotate(3deg);
-  }
-  .code-line {
-    display: flex;
-    gap: 18px;
-    line-height: 2;
-  }
-  .code-line > span:first-child {
-    width: 16px;
-    flex-shrink: 0;
-    color: var(--muted);
-    opacity: 0.65;
-    user-select: none;
-    text-align: right;
-  }
-  .code-cursor {
-    display: inline-block;
-    width: 7px;
-    height: 13px;
-    background: var(--accent);
-    vertical-align: middle;
-    animation: cursor-blink 1.2s steps(2) 4;
-  }
-  @keyframes cursor-blink {
-    50% {
-      opacity: 0;
-    }
-  }
   .status-dot {
     width: 6px;
     height: 6px;
@@ -495,13 +455,6 @@ main > section:not(:first-child) {
   @media (max-width: 639px) {
     .hero-section {
       padding-top: 120px;
-    }
-    .hero-code::before {
-      inset: 8px -5px -8px 5px;
-      transform: rotate(1.5deg);
-    }
-    .code-line {
-      gap: 12px;
     }
   }
 }

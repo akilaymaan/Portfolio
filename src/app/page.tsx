@@ -20,10 +20,10 @@ export default function Home() {
 
       <main id="main" tabIndex={-1}>
         <Hero />
+        <ExperienceTimeline />
         <NebulaCaseStudy />
         <ProjectGrid />
         <ObsiLoomSection />
-        <ExperienceTimeline />
         <TechStack />
         <Achievements />
         <Certificates />
