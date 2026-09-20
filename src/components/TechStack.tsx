@@ -12,7 +12,7 @@ export default function TechStack() {
     <section id="stack" className="border-y border-line-soft bg-surface/30">
       <div className="shell">
         <SectionHeader
-          label="06 / The toolkit"
+          label="05 / The toolkit"
           title="The right tools. Not just the trendy ones."
           lede="Languages, frameworks, and infrastructure I reach for to turn ideas into useful, maintainable software."
         />

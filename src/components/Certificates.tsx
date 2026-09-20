@@ -11,7 +11,7 @@ export default function Certificates() {
     <section id="certificates">
       <div className="shell">
         <SectionHeader
-          label="08 / Always learning"
+          label="07 / Always learning"
           title="Curiosity, with credentials."
           lede="Verified IBM credentials alongside a foundation in artificial intelligence and machine learning. Learning is part of the work."
         />

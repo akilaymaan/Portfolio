@@ -12,7 +12,7 @@ export default function NebulaCaseStudy() {
     <section id="nebula" className="border-y border-line-soft bg-card/40">
       <div className="shell">
         <SectionHeader
-          label="02 / Featured project"
+          label="01 / Featured project"
           index={nebula.year}
           title="Heavy computation. Verifiable results."
           lede="An award-winning exploration of what happens when intensive workloads move off-chain — without giving up trust."

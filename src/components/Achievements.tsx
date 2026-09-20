@@ -9,7 +9,7 @@ export default function Achievements() {
     <section id="achievements" className="scroll-mt-24 py-14">
       <div className="shell">
         <SectionHeader
-          label="07 / A milestone"
+          label="06 / A milestone"
           title="Built it. Proved it."
           lede="A little recognition for solving a genuinely interesting problem."
         />

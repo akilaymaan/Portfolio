@@ -15,7 +15,6 @@ export const site = {
 } as const;
 
 export const navSections = [
-  { id: "build", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },

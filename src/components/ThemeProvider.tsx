@@ -16,7 +16,7 @@ function applyTheme(theme: Theme) {
   document.documentElement.style.colorScheme = theme;
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", theme === "dark" ? "#101413" : "#f7f8f4");
+    ?.setAttribute("content", theme === "dark" ? "#0d0c0b" : "#fcfcfa");
   window.dispatchEvent(new Event("portfolio-theme-change"));
 }
 

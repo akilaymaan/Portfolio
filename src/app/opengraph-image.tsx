@@ -17,7 +17,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           gap: 48,
-          background: "#101413",
+          background: "#0d0c0b",
           padding: "76px 84px",
           color: "white",
           fontFamily: "sans-serif",
@@ -33,7 +33,7 @@ export default function OpengraphImage() {
             height: 720,
             borderRadius: 999,
             background:
-              "radial-gradient(circle, rgba(182,237,184,0.16) 0%, rgba(182,237,184,0) 68%)",
+              "radial-gradient(circle, rgba(240,237,231,0.12) 0%, rgba(240,237,231,0) 68%)",
           }}
         />
 
@@ -43,7 +43,7 @@ export default function OpengraphImage() {
               width: 10,
               height: 10,
               borderRadius: 999,
-              background: "#b6edb8",
+              background: "#f0ede7",
             }}
           />
           <div
@@ -69,7 +69,7 @@ export default function OpengraphImage() {
             }}
           >
             <div style={{ display: "flex" }}>{site.headline[0]}</div>
-            <div style={{ display: "flex", color: "#b6edb8" }}>
+            <div style={{ display: "flex", color: "#f0ede7" }}>
               {site.headline[1]}
             </div>
           </div>
