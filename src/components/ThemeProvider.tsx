@@ -3,6 +3,7 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
@@ -88,6 +89,9 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
     () => window.matchMedia(motionQuery).matches,
     () => false,
   );
+  useEffect(() => {
+    document.documentElement.dataset.hydrated = "true";
+  }, []);
   return (
     <ReducedMotionContext.Provider value={reduce}>
       <MotionConfig reducedMotion={reduce ? "always" : "never"}>

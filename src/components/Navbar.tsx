@@ -22,6 +22,11 @@ export default function Navbar() {
   const menuRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
+  useEffect(() => {
     const sections = navSections
       .map(({ id }) => document.getElementById(id))
       .filter((element): element is HTMLElement => Boolean(element));

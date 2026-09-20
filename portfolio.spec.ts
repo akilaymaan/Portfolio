@@ -1,10 +1,15 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test.use({ baseURL: process.env.PORTFOLIO_URL ?? "http://localhost:3000" });
 
+const visit = async (page: Page, url: string) => {
+  await page.goto(url);
+  await page.waitForSelector("html[data-hydrated]");
+};
+
 test("desktop navigation hides the mobile menu control", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/");
+  await visit(page, "/");
   await expect(page.getByRole("button", { name: "Open menu" })).toBeHidden();
   await page
     .locator("#projects")
@@ -21,7 +26,7 @@ test("desktop navigation hides the mobile menu control", async ({ page }) => {
 test("contact navigation is active at the bottom of a tall viewport", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1200 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await visit(page, "/");
   await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Contact", exact: true }).click();
   await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Contact", exact: true })).toHaveAttribute("aria-current", "location");
 });
@@ -36,7 +41,7 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     });
     page.on("pageerror", (error) => errors.push(error.message));
     await page.emulateMedia({ reducedMotion });
-    await page.goto("/");
+    await visit(page, "/");
     for (const heading of await page.locator("h2.section-heading").all()) {
       await heading.scrollIntoViewIfNeeded();
       await expect
@@ -70,7 +75,7 @@ test("theme follows the system, persists a choice, and has no hydration errors",
     if (message.type() === "error") errors.push(message.text());
   });
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/");
+  await visit(page, "/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("button", { name: "Switch to light mode" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
@@ -85,7 +90,7 @@ test("mobile navigation opens, closes on Escape, and reaches projects", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/");
+  await visit(page, "/");
   const menu = page.getByRole("button", { name: "Open menu" });
   await menu.click();
   await expect(page.getByRole("navigation", { name: "Mobile" })).toBeVisible();
@@ -103,7 +108,7 @@ test("mobile navigation opens, closes on Escape, and reaches projects", async ({
 test("project filtering and modal keyboard navigation work", async ({
   page,
 }) => {
-  await page.goto("/");
+  await visit(page, "/");
   const projects = page.locator("#projects");
   await projects.getByRole("button", { name: "AI", exact: true }).click();
   await expect(projects.locator("article")).toHaveCount(2);
@@ -133,7 +138,7 @@ test("layout stays within the viewport at mobile, tablet, and desktop sizes", as
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
+    await visit(page, "/");
     await expect(
       page.getByRole("button", { name: /Switch to .* mode/ }),
     ).toBeVisible();
@@ -160,7 +165,7 @@ test("reduced motion disables continuous decorative animation", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await visit(page, "/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   const infiniteAnimations = await page.evaluate(
     () =>
@@ -185,7 +190,7 @@ test("system theme changes and blocked storage are handled", async ({
     };
   });
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/");
+  await visit(page, "/");
   await expect(
     page.getByRole("button", { name: "Switch to dark mode" }),
   ).toBeVisible();
@@ -200,7 +205,7 @@ test("hero, case study disclosure, and copy email interactions work", async ({
   context,
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/");
+  await visit(page, "/");
   await page.locator("#nebula summary").click();
   await expect(page.locator("#nebula details")).toHaveAttribute("open", "");
   await expect(
@@ -219,7 +224,7 @@ test("project dialog fits a short mobile screen and restores page interaction", 
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 480 });
-  await page.goto("/");
+  await visit(page, "/");
   await page
     .getByRole("button", { name: "Open case study for HemoLink" })
     .click();
@@ -241,7 +246,7 @@ test("project dialog fits a short mobile screen and restores page interaction", 
 
 test("cv page renders the résumé and serves the PDF", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/cv");
+  await visit(page, "/cv");
   await expect(
     page.getByRole("heading", { level: 1, name: "Akil Ayman" }),
   ).toBeVisible();
@@ -269,12 +274,32 @@ test("cv page renders the résumé and serves the PDF", async ({ page }) => {
   expect(response.headers()["content-type"]).toContain("pdf");
 });
 
+test("cv navigation lands at the top of the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await visit(page, "/");
+  await page.evaluate(() =>
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: "instant",
+    }),
+  );
+  await page
+    .getByRole("navigation", { name: "Primary" })
+    .getByRole("link", { name: "CV", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/cv$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Akil Ayman" }),
+  ).toBeInViewport();
+});
+
 test("cv navigation works from home and back to sections", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await visit(page, "/");
   await page
     .getByRole("navigation", { name: "Primary" })
     .getByRole("link", { name: "CV", exact: true })
@@ -296,7 +321,7 @@ test("cv page stays within the viewport on mobile", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/cv");
+    await visit(page, "/cv");
     const overflowing = await page.locator("main").evaluate((main) =>
       Array.from(main.querySelectorAll("a, button, h1, h2, h3, p, li, dt, dd"))
         .filter((element) => {
@@ -313,7 +338,7 @@ test("cv page stays within the viewport on mobile", async ({ page }) => {
 
 test("light and dark text tokens meet AA contrast", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
-  await page.goto("/");
+  await visit(page, "/");
   for (const theme of ["light", "dark"]) {
     if (theme === "dark")
       await page.getByRole("button", { name: "Switch to dark mode" }).click();
