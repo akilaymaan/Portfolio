@@ -31,26 +31,11 @@ export const experiences: Experience[] = [
     highlight: true,
   },
   {
-    id: "hastus",
-    role: "AI Engineer",
-    company: "Hastus Energy",
-    period: "June 2026 — July 2026",
-    index: "02",
-    description:
-      "Developed AI-driven automation workflows and intelligent systems for business and operational use cases.",
-    responsibilities: [
-      "AI-driven automation workflows for operational use cases",
-      "Integrated AI services and APIs to streamline workflows",
-      "Supported automated business processes with intelligent systems",
-    ],
-    stack: ["Python", "AI APIs", "Workflow Automation"],
-  },
-  {
     id: "shri-raja",
     role: "AI Intern",
     company: "Shri Raja Ramtek FPO Ltd.",
     period: "June 2026 — July 2026",
-    index: "03",
+    index: "02",
     description:
       "Worked on practical AI and machine learning use cases involving agricultural and business operations.",
     responsibilities: [
