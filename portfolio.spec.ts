@@ -113,7 +113,7 @@ test("project filtering and modal keyboard navigation work", async ({
   await projects.getByRole("button", { name: "AI", exact: true }).click();
   await expect(projects.locator("article")).toHaveCount(2);
   await projects.getByRole("button", { name: "All", exact: true }).click();
-  await expect(projects.locator("article")).toHaveCount(8);
+  await expect(projects.locator("article")).toHaveCount(7);
   const trigger = page.getByRole("button", {
     name: "Open case study for HemoLink",
   });
@@ -245,14 +245,17 @@ test("featured projects and recognition link to their official sources", async (
   await expect(
     page.locator("#dabba").getByRole("heading", { name: "Testing" }),
   ).toBeVisible();
-  await page
-    .getByRole("button", { name: "Open case study for OpenBucket" })
-    .click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog.getByText(/Monad Blitz/)).toBeVisible();
-  await expect(dialog.getByRole("link")).toHaveCount(0);
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
+  const openBucket = page.locator("#openbucket");
+  await expect(openBucket.getByText(/Monad Blitz Hackathon/)).toBeVisible();
+  // a hackathon build with no award gets no recognition badge
+  await expect(openBucket.locator(".badge")).toHaveCount(0);
+  await expect(
+    openBucket.getByRole("link", { name: "Explore the source" }),
+  ).toHaveAttribute("href", "https://github.com/fahmmin/open-bucket");
+  await openBucket.locator("summary").click();
+  await expect(
+    openBucket.getByRole("heading", { name: "Testing" }),
+  ).toBeVisible();
 });
 
 test("project dialog fits a short mobile screen and restores page interaction", async ({

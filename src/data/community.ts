@@ -5,6 +5,8 @@ export interface EcosystemEvent {
   short: string;
   kind: string;
   place?: string;
+  /** square logo tile in public/ */
+  logo: string;
   summary: string;
   activities: string[];
 }
@@ -16,6 +18,8 @@ export const ecosystemEvents: EcosystemEvent[] = [
     short: "Devcon",
     kind: "Ethereum's global developer conference",
     place: "Mumbai",
+    // official Devcon mark from the devcon.org header logo
+    logo: "/devcon-logo.png",
     summary:
       "Spent Devcon 8 engaging with the global Web3 ecosystem — founders, developers, sponsors, and the teams behind the protocols and tools I build with.",
     activities: [
@@ -31,6 +35,8 @@ export const ecosystemEvents: EcosystemEvent[] = [
     name: "India Blockchain Week",
     short: "IBW",
     kind: "India's blockchain ecosystem week",
+    // official IBW lotus mark from the indiablockchainweek.com header logo
+    logo: "/ibw-logo.png",
     summary:
       "Engaged with the wider blockchain community at IBW — trading ideas with founders, builders, and industry participants, and seeing where real-world blockchain applications are heading.",
     activities: [

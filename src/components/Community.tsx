@@ -1,11 +1,9 @@
 "use client";
 
-import { Globe, Network } from "lucide-react";
+import Image from "next/image";
 import { ecosystemEvents } from "@/data/community";
 import { Reveal } from "./ui/Reveal";
 import { SectionHeader } from "./ui/SectionHeader";
-
-const icons = [Globe, Network];
 
 export default function Community() {
   return (
@@ -18,14 +16,17 @@ export default function Community() {
         />
         <div className="grid gap-5 md:grid-cols-2">
           {ecosystemEvents.map((event, index) => {
-            const Icon = icons[index % icons.length];
             return (
               <Reveal key={event.id} delay={index * 0.08} className="min-w-0">
                 <article className="card flex h-full flex-col p-6 sm:p-8">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line-soft bg-surface">
-                      <Icon size={19} className="text-accent" strokeWidth={1.5} />
-                    </span>
+                    <Image
+                      src={event.logo}
+                      alt={`${event.name} logo`}
+                      width={44}
+                      height={44}
+                      className="h-11 w-11 shrink-0 rounded-xl border border-line-soft object-cover"
+                    />
                     <span className="mono text-right text-[10px] uppercase tracking-widest text-muted">
                       {event.short} · Participant
                       {event.place && ` · ${event.place}`}

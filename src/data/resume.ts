@@ -104,10 +104,10 @@ export const resume = {
     },
     {
       name: "OpenBucket",
-      tagline: "DeFi Loan Exit Automation on Monad",
+      tagline: "Automated DeFi Loan Exit Protocol",
       points: [
-        "Combined Aave lending and vault deposits in a user-owned contract with configurable health-factor and deadline exit rules; submitted to Monad Blitz.",
-        "Automated keeper monitors Monad blocks and triggers exits without being able to redirect user funds; covered by unit, Aave V3 mainnet-fork, keeper, and MetaMask end-to-end tests.",
+        "DeFi automation protocol on Monad combining Aave lending and vault deposits in user-owned smart contracts, with health-factor and deadline exit conditions; built for the Monad Blitz Hackathon (Monad Foundation).",
+        "Automated keeper monitors Monad blocks and triggers repayment and collateral return without being able to redirect user funds; covered by unit, Aave V3 mainnet-fork, keeper, and MetaMask end-to-end tests.",
       ],
     },
     {

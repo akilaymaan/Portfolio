@@ -198,7 +198,65 @@ export const dabbaPipeline = [
   { id: "holders", label: "Basket holders" },
 ] as const;
 
-export const featuredProjects = [nebula, dabba];
+export const openBucket: Project = {
+  id: "openbucket",
+  name: "OpenBucket",
+  subtitle: "Automated DeFi Loan Exit Protocol",
+  year: "2026",
+  description:
+    "A DeFi automation protocol on Monad for managing and automating exits from Aave lending positions and vault deposits — user-owned smart contracts plus an automated keeper, with exits triggered by health-factor thresholds and deadlines.",
+  problem:
+    "A leveraged DeFi position needs watching. If the health factor slides while you are away, liquidation gets there first — and handing a bot control of your funds is a risk of its own.",
+  solution:
+    "OpenBucket combines user-owned smart contracts with an automated keeper system. Users configure exit conditions based on health-factor thresholds and deadlines; the keeper monitors Monad blocks and triggers the exit when a condition is met. The automation can initiate repayment and collateral return, but it cannot redirect user funds.",
+  architecture: [
+    "User-owned smart contract holding the Aave lending position and vault deposit",
+    "Exit conditions configured by the user — health-factor threshold and deadline",
+    "Automated keeper monitoring Monad blocks against those conditions",
+    "Exit operations: loan repayment and collateral return to the user",
+    "Keeper permissions limited to initiating exits — it cannot redirect funds",
+  ],
+  contributionsLabel: "Key features",
+  contributions: [
+    "Automated exit strategies on health-factor and deadline conditions",
+    "Aave lending and vault deposits in one user-owned contract",
+    "Automated keeper that monitors Monad blocks and triggers exits",
+    "User-controlled funds — automation cannot redirect them",
+  ],
+  technologies: [
+    "DeFi Automation",
+    "Smart Contracts",
+    "Aave V3",
+    "Monad",
+    "Automated Keepers",
+    "Lending Protocols",
+  ],
+  keyStack: ["Aave V3", "Monad", "Smart Contracts", "Automated Keepers"],
+  testing: [
+    "Local unit tests",
+    "Aave V3 mainnet-fork integration tests",
+    "Keeper tests",
+    "MetaMask end-to-end testing",
+  ],
+  context:
+    "Built for the Monad Blitz Hackathon, organized by the Monad Foundation during Devcon Mumbai",
+  github: "https://github.com/fahmmin/open-bucket",
+  category: ["web3", "defi"],
+  featured: true,
+  image: "/openbucket.png",
+};
+
+/** How an OpenBucket exit happens, for the case-study pipeline line. */
+export const openBucketPipeline = [
+  { id: "contract", label: "User-owned contract" },
+  { id: "rules", label: "Exit rules" },
+  { id: "keeper", label: "Keeper watches Monad blocks" },
+  { id: "trigger", label: "Rule triggered" },
+  { id: "repay", label: "Loan repaid" },
+  { id: "return", label: "Collateral back to you" },
+] as const;
+
+export const featuredProjects = [nebula, dabba, openBucket];
 
 export const projects: Project[] = [
   {
@@ -233,42 +291,6 @@ export const projects: Project[] = [
     github: "https://github.com/akilaymaan/HemoLink",
     category: ["ai", "fullstack"],
     image: "/hemolink.png",
-  },
-  {
-    id: "openbucket",
-    name: "OpenBucket",
-    subtitle: "DeFi Loan Exit Automation on Monad",
-    year: "2026",
-    description:
-      "A DeFi automation project on Monad. An Aave loan and a vault deposit live in one user-owned contract, and an automated keeper exits the position when a health-factor or deadline rule is hit.",
-    problem:
-      "A leveraged DeFi position needs watching. If the health factor slides while you are away, liquidation gets there first — and handing a bot control of your funds is a risk of its own.",
-    solution:
-      "Each user owns a contract that combines the Aave loan and vault deposit with exit rules they configure. A keeper watches Monad blocks and triggers the exit when a rule is met; repayment and collateral return stay under the user's control. The agent can trigger an exit, but it cannot redirect user funds.",
-    architecture: [
-      "User-owned contract combining Aave lending and vault deposits",
-      "Configurable exit rules — health-factor threshold and deadline",
-      "Automated keeper monitoring Monad blocks and triggering exits",
-      "User-controlled repayment and collateral-return workflows",
-      "Keeper permissions limited to triggering exits, never redirecting funds",
-    ],
-    technologies: [
-      "Monad",
-      "Aave V3",
-      "Smart Contracts",
-      "Keeper Automation",
-      "MetaMask",
-      "DeFi",
-    ],
-    testing: [
-      "Local unit tests",
-      "Aave V3 mainnet-fork integration tests",
-      "Keeper tests",
-      "MetaMask end-to-end flows",
-    ],
-    context: "Submitted to Monad Blitz by the Monad Foundation · Devcon Mumbai",
-    category: ["web3", "defi"],
-    flow: ["Aave V3 loan", "Vault deposit", "Keeper watch", "Rule-based exit"],
   },
   {
     id: "darktalent",

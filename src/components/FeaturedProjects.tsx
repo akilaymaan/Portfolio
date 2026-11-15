@@ -6,6 +6,8 @@ import {
   ArrowUpRight,
   Award,
   ChevronDown,
+  Flag,
+  Gauge,
   Layers,
   ShieldCheck,
   Trophy,
@@ -16,6 +18,8 @@ import {
   dabbaPipeline,
   nebula,
   nebulaPipeline,
+  openBucket,
+  openBucketPipeline,
   type Project,
 } from "@/data/projects";
 import { Reveal } from "./ui/Reveal";
@@ -45,10 +49,14 @@ function FeaturedProject({
 
   return (
     <article id={project.id} aria-labelledby={`${project.id}-title`}>
+      {/* top-aligned columns; on large screens the visual stays in view while
+          the (taller) text column scrolls past it */}
       <div
-        className={`grid items-center gap-8 lg:gap-12 ${reverse ? "lg:grid-cols-[0.85fr_1.15fr]" : "lg:grid-cols-[1.15fr_0.85fr]"}`}
+        className={`grid items-start gap-8 lg:gap-12 ${reverse ? "lg:grid-cols-[0.85fr_1.15fr]" : "lg:grid-cols-[1.15fr_0.85fr]"}`}
       >
-        <Reveal className={`min-w-0 ${reverse ? "lg:order-2" : ""}`}>
+        <Reveal
+          className={`min-w-0 lg:sticky lg:top-28 ${reverse ? "lg:order-2" : ""}`}
+        >
           <div className="featured-frame">
             {visual}
             {recognition && (
@@ -73,6 +81,15 @@ function FeaturedProject({
                     <ArrowUpRight size={12} />
                   </a>
                 )}
+              </div>
+            )}
+            {/* hackathon context with no award: shown plainly, never as a badge */}
+            {!recognition && project.context && (
+              <div className="relative mt-5 flex items-center gap-3 rounded-xl border border-line-soft bg-card p-4">
+                <Flag size={18} className="shrink-0 text-accent" />
+                <p className="text-[12px] leading-relaxed text-muted">
+                  {project.context}
+                </p>
               </div>
             )}
           </div>
@@ -125,7 +142,7 @@ function FeaturedProject({
               </span>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="mt-8">
             {project.github && (
               <a
                 href={project.github}
@@ -138,18 +155,25 @@ function FeaturedProject({
                 <ArrowUpRight size={14} />
               </a>
             )}
-            {project.links?.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-ink transition-colors hover:text-accent"
+            {/* secondary links get their own row so none wraps on its own */}
+            {project.links?.length ? (
+              <div
+                className={`flex flex-wrap gap-x-6 ${project.github ? "mt-3" : ""}`}
               >
-                <span className="link-underline">{link.label}</span>
-                <ArrowUpRight size={13} />
-              </a>
-            ))}
+                {project.links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-ink transition-colors hover:text-accent"
+                  >
+                    <span className="link-underline">{link.label}</span>
+                    <ArrowUpRight size={13} />
+                  </a>
+                ))}
+              </div>
+            ) : null}
           </div>
         </Reveal>
       </div>
@@ -379,7 +403,7 @@ export default function FeaturedProjects() {
         <SectionHeader
           label="02 / Featured projects"
           title="Hard problems. Working protocols."
-          lede="Two builds that earned recognition: a zero-knowledge compute layer that won Stellar BuildStation, and a stock-basket protocol that received a special mention from Arc at ETHGlobal Mumbai."
+          lede="A zero-knowledge compute layer that won Stellar BuildStation, a stock-basket protocol that received a special mention from Arc at ETHGlobal Mumbai, and a DeFi loan-exit protocol built for Monad Blitz."
         />
         <FeaturedProject
           project={nebula}
@@ -421,6 +445,27 @@ export default function FeaturedProjects() {
             }}
             diagram={<DabbaDiagram />}
             reverse
+          />
+        </div>
+        <div className="mt-16 border-t border-line-soft pt-16 md:mt-20 md:pt-20">
+          <FeaturedProject
+            project={openBucket}
+            label="DeFi automation / Lending"
+            visual={
+              <ScreenshotVisual
+                label="openbucket / monad"
+                icon={Gauge}
+                src="/openbucket.png"
+                alt="Open Bucket landing page: “What if your loan paid itself back before you lost your ETH?” — your Aave loan and vault deposit in one contract with your exit rules, built on Monad"
+                width={1900}
+                height={952}
+              />
+            }
+            pipeline={openBucketPipeline}
+            disclosure={{
+              title: "Inside the protocol",
+              meta: "RULES → KEEPER → EXIT",
+            }}
           />
         </div>
       </div>
