@@ -375,8 +375,7 @@ main > section:not(:first-child) {
     flex-direction: column;
     justify-content: space-between;
     gap: 16px;
-    /* bottom room keeps the steps clear of the card's open button */
-    padding: 18px 18px 56px;
+    padding: 18px;
     background-color: var(--card);
     background-image: radial-gradient(var(--line-soft) 1px, transparent 1px);
     background-size: 16px 16px;

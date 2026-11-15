@@ -293,6 +293,45 @@ export const projects: Project[] = [
     image: "/hemolink.png",
   },
   {
+    id: "deadlock-zero",
+    name: "DeadlockZero",
+    subtitle: "Lock-Trace Forensics for Concurrent Systems",
+    year: "2026",
+    description:
+      "A lock-trace analyzer for concurrent programs. It builds the wait-for graph, finds deadlock cycles and data races, generates remediation guidance — canonical lock order, a suggested diff, an incident checklist — and stress-tests the fix in a deterministic simulator.",
+    problem:
+      "Deadlocks, intermittent hangs, and lost updates surface in production long after the code that caused them shipped. The lock trace holds the answer, but reading thousands of acquire, wait, and release events by hand rarely finds the cycle or the unprotected write.",
+    solution:
+      "DeadlockZero takes a trace of lock and memory events, builds the wait-for graph, and finds every deadlock cycle with Tarjan's strongly connected components and Johnson's elementary cycles. Vector clocks and locksets expose data races, and a starvation check flags resources most workers are blocked on. It then derives the canonical lock order, a suggested code pattern and unified diff, and replays the trace in a seeded, virtual-time simulator before and after the fix.",
+    architecture: [
+      "Trace validation shared by the browser UI and the API",
+      "Wait-for graph built from timestamp-ordered lock events",
+      "Deadlock detection: Tarjan SCC, then Johnson's elementary cycles",
+      "Race detection with vector clocks and locksets, plus a starvation check",
+      "Remediation: canonical lock order, unified diff, and incident checklist",
+      "Seeded virtual-time simulator comparing the recorded order with the fix",
+      "Stateless Express 5 API serving a React 19 + Tailwind CSS 4 UI",
+    ],
+    technologies: [
+      "TypeScript",
+      "React",
+      "Express",
+      "Node.js",
+      "Tailwind CSS",
+      "Docker",
+      "Graph Algorithms",
+      "Vector Clocks",
+    ],
+    testing: [
+      "Unit tests for the graph, detectors, engine, and simulator",
+      "HTTP API tests",
+      "CI on GitHub Actions",
+    ],
+    github: "https://github.com/akilaymaan/deadlock-zero",
+    category: ["fullstack"],
+    flow: ["Lock trace", "Wait-for graph", "Cycles & races", "Fix & simulate"],
+  },
+  {
     id: "darktalent",
     name: "DarkTalent",
     subtitle: "Privacy-Preserving Talent Protocol",

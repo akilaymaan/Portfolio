@@ -113,15 +113,17 @@ function ProjectCover({ project }: { project: Project }) {
       <p className="mono text-[10px] uppercase tracking-widest text-muted">
         {project.name} / {project.category.join(" · ")}
       </p>
+      {/* one short line per step down the left edge, so nothing wraps at
+          narrow card widths and the open button keeps the bottom-right */}
       {project.flow && (
-        <ol className="grid grid-cols-2 gap-2">
+        <ol className="space-y-1">
           {project.flow.map((step, index) => (
             <li
               key={step}
-              className="flex items-baseline gap-2 rounded-md border border-line bg-paper px-2.5 py-2"
+              className="mono flex w-fit items-baseline gap-2.5 whitespace-nowrap text-[10px] leading-4"
             >
-              <span className="mono text-[9px] text-accent">0{index + 1}</span>
-              <span className="mono text-[10px] text-ink">{step}</span>
+              <span className="text-accent">0{index + 1}</span>
+              <span className="text-ink">{step}</span>
             </li>
           ))}
         </ol>

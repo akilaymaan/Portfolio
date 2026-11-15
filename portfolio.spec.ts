@@ -113,7 +113,7 @@ test("project filtering and modal keyboard navigation work", async ({
   await projects.getByRole("button", { name: "AI", exact: true }).click();
   await expect(projects.locator("article")).toHaveCount(2);
   await projects.getByRole("button", { name: "All", exact: true }).click();
-  await expect(projects.locator("article")).toHaveCount(7);
+  await expect(projects.locator("article")).toHaveCount(8);
   const trigger = page.getByRole("button", {
     name: "Open case study for HemoLink",
   });
