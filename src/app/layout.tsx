@@ -17,10 +17,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 const SITE = "https://akilaymaan.me";
-const TITLE =
-  "Akil Ayman — AI Engineer, AI Automation Builder & Web3 Developer";
+const TITLE = "Akil Ayman — AI Engineer, Web3 Developer & Stellar Ambassador";
 const DESCRIPTION =
-  "Akil Ayman is an AI engineer and builder working across AI agents, automation systems, full-stack applications, Stellar, zero-knowledge systems, and verifiable Web3 infrastructure.";
+  "Akil Ayman is an AI engineer, Web3 developer, and Stellar Ambassador building AI agents, AI-native products, and zero-knowledge Web3 infrastructure.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -38,11 +37,16 @@ export const metadata: Metadata = {
     "LLM Applications",
     "RAG",
     "Web3 Developer",
+    "Stellar Ambassador",
     "Stellar",
     "Soroban",
     "Zero-Knowledge Proofs",
     "RISC Zero",
     "Verifiable Computation",
+    "Uniswap v4",
+    "DeFi",
+    "ETHGlobal",
+    "Smart Contracts",
     "Full-Stack Engineer",
     "Kerala India",
   ],
@@ -84,7 +88,16 @@ const personSchema = {
   name: "Akil Ayman",
   url: SITE,
   email: "mailto:akilaymaan@gmail.com",
-  jobTitle: "AI Engineer · AI Automation Builder · Web3 Developer",
+  jobTitle: "AI Engineer · Web3 Developer · Stellar Ambassador",
+  worksFor: {
+    "@type": "Organization",
+    name: "EVRA",
+    url: "https://evra.world",
+  },
+  award: [
+    "Winner — Stellar BuildStation Hackathon, Kozhikode (Nebula)",
+    "Arc Special Mention — ETHGlobal Mumbai (Dabba)",
+  ],
   address: {
     "@type": "PostalAddress",
     addressRegion: "Kerala",
@@ -105,6 +118,9 @@ const personSchema = {
     "Soroban",
     "Zero-Knowledge Proofs",
     "Verifiable Computation",
+    "Smart Contracts",
+    "Uniswap v4",
+    "Decentralized Finance",
   ],
   sameAs: [
     "https://github.com/akilaymaan",

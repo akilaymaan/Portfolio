@@ -2,9 +2,26 @@ export type Category =
   | "ai"
   | "agents"
   | "web3"
+  | "defi"
   | "stellar"
   | "zk"
   | "fullstack";
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
+
+/** An award or mention a project earned, with the official source when public. */
+export interface Recognition {
+  /** badge text, e.g. "Winner" or "Arc Special Mention" */
+  badge: string;
+  /** where it was earned */
+  event: string;
+  /** official announcement */
+  href?: string;
+  hrefLabel?: string;
+}
 
 export interface Project {
   id: string;
@@ -16,13 +33,24 @@ export interface Project {
   solution: string;
   architecture: string[];
   technologies: string[];
-  github: string;
-  achievement?: string;
+  /** headline technologies for featured layouts */
+  keyStack?: string[];
+  github?: string;
+  /** other public links: showcase, demo */
+  links?: ProjectLink[];
+  contributions?: string[];
+  contributionsLabel?: string;
+  testing?: string[];
+  recognition?: Recognition;
+  /** where it was built, when there is no award to claim */
+  context?: string;
   category: Category[];
   featured?: boolean;
   image?: string;
   /** how the card/modal visual is framed: screenshots cover, marks contain */
   imageFit?: "cover" | "contain";
+  /** stages drawn on the card when there is no screenshot */
+  flow?: string[];
 }
 
 export const filters: { id: Category | "all"; label: string }[] = [
@@ -30,10 +58,14 @@ export const filters: { id: Category | "all"; label: string }[] = [
   { id: "ai", label: "AI" },
   { id: "agents", label: "AI Agents" },
   { id: "web3", label: "Web3" },
+  { id: "defi", label: "DeFi" },
   { id: "stellar", label: "Stellar" },
   { id: "zk", label: "ZK" },
   { id: "fullstack", label: "Full-Stack" },
 ];
+
+export const ARC_ANNOUNCEMENT = "https://x.com/arc/status/2120592401853276396";
+export const DABBA_SHOWCASE = "https://ethglobal.com/showcase/dabba-24kbh";
 
 export const nebula: Project = {
   id: "nebula",
@@ -41,7 +73,7 @@ export const nebula: Project = {
   subtitle: "Verifiable Compute Layer for Stellar",
   year: "2026",
   description:
-    "A zero-knowledge verifiable compute layer for Stellar. Computationally intensive workloads are offloaded to an off-chain execution environment, and their results are cryptographically verified on-chain.",
+    "A zero-knowledge verifiable compute system built for the Stellar ecosystem. Computationally intensive workloads run off-chain, and their results are cryptographically verified on-chain through Soroban.",
   problem:
     "Smart contract platforms cap how much computation a transaction can do. Anything heavy — risk models, identity checks, cross-chain header validation — has to run off-chain, and once it does there is no way for the ledger to trust the result.",
   solution:
@@ -66,14 +98,26 @@ export const nebula: Project = {
     "SSE",
     "Job Orchestration",
   ],
+  keyStack: ["Rust", "Axum", "PostgreSQL", "RISC Zero", "Soroban"],
+  contributions: [
+    "Built the off-chain compute pipeline",
+    "Implemented zero-knowledge proof workflows",
+    "Integrated on-chain proof verification with Soroban",
+    "Designed modular job processing with persistent job and event records",
+    "Implemented prover and verifier interfaces",
+    "Added live job-status updates",
+  ],
   github: "https://github.com/akilaymaan/nebula_stellar",
-  achievement: "Web3 Hackathon Winner — Stellar BuildStation, Kozhikode",
+  recognition: {
+    badge: "Winner",
+    event: "Stellar BuildStation Hackathon · Kozhikode",
+  },
   category: ["web3", "stellar", "zk"],
   featured: true,
   image: "/nebula.png",
 };
 
-/** The Nebula pipeline, used by the scroll-driven case-study visualization. */
+/** The Nebula pipeline, used by the case-study pipeline line. */
 export const nebulaPipeline = [
   { id: "app", label: "User / Application", meta: "REST client" },
   { id: "job", label: "Compute Job", meta: "queued · persisted" },
@@ -84,6 +128,78 @@ export const nebulaPipeline = [
   { id: "stellar", label: "Stellar", meta: "settled" },
 ] as const;
 
+export const dabba: Project = {
+  id: "dabba",
+  name: "Dabba",
+  subtitle: "Stock-Basket Trading Protocol",
+  year: "2026",
+  description:
+    "A tokenized stock-basket trading protocol built at ETHGlobal Mumbai. One token holds NVIDIA, Apple, Microsoft, and USDC; traders swap against the basket through Uniswap v4 hook pools, and the fees they pay stay in the basket.",
+  problem:
+    "Holding a basket of tokenized stocks usually means holding each token on its own, with liquidity split across unrelated pools and swap fees flowing to someone else. And while on-chain markets trade around the clock, the stock prices underneath them do not.",
+  solution:
+    "Dabba is one token backed by a quarter each of NVDA, AAPL, MSFT, and USDC. A single Uniswap v4 hook runs every pair against one shared reserve, prices trades itself, and sets a dynamic fee from stock prices and NYSE hours delivered by a Chainlink CRE workflow — so every swap pays into the basket its holders own.",
+  architecture: [
+    "Basket token backed equally by NVDA, AAPL, MSFT, and USDC",
+    "One Uniswap v4 hook running six pools — every pair of the four assets",
+    "A single shared reserve behind all six pools, held as ERC-6909 claims in the PoolManager",
+    "Hook-side pricing in beforeSwap with an equal-weight pool formula",
+    "MarketClock contract fed by a Chainlink CRE workflow with stock prices and NYSE market hours",
+    "Dynamic swap fees that keep part of a trader's edge over the oracle price",
+    "USDC settlement on Arc, with a React + viem frontend",
+  ],
+  technologies: [
+    "Solidity",
+    "Uniswap v4 Hooks",
+    "Chainlink CRE",
+    "Arc",
+    "USDC",
+    "ERC-6909",
+    "Foundry",
+    "React",
+    "viem",
+  ],
+  keyStack: ["Uniswap v4", "Hooks", "Chainlink CRE", "Arc", "USDC"],
+  contributionsLabel: "Core concept",
+  contributions: [
+    "Tokenized basket of NVDA, AAPL, MSFT, and USDC",
+    "Built on Uniswap v4 hook pools",
+    "Shared-reserve pool architecture",
+    "Dynamic swap fees",
+    "Chainlink CRE price and oracle workflows",
+  ],
+  testing: [
+    "Foundry unit, fuzz, and invariant tests for the contracts",
+    "Playwright suite driving the live app with a real wallet on Arc testnet",
+  ],
+  github: "https://github.com/fahmmin/Tiffin-Fi",
+  links: [
+    { label: "ETHGlobal showcase", href: DABBA_SHOWCASE },
+    { label: "Live demo", href: "https://dabbafi.vercel.app" },
+  ],
+  recognition: {
+    badge: "Arc Special Mention",
+    event: "ETHGlobal Mumbai",
+    href: ARC_ANNOUNCEMENT,
+    hrefLabel: "Arc's announcement",
+  },
+  category: ["web3", "defi"],
+  featured: true,
+  image: "/dabba.png",
+};
+
+/** How a swap moves through Dabba, for the case-study pipeline line. */
+export const dabbaPipeline = [
+  { id: "swap", label: "Trader swap" },
+  { id: "hook", label: "Uniswap v4 hook" },
+  { id: "clock", label: "Chainlink CRE price check" },
+  { id: "fee", label: "Dynamic fee" },
+  { id: "reserve", label: "Shared reserve" },
+  { id: "holders", label: "Basket holders" },
+] as const;
+
+export const featuredProjects = [nebula, dabba];
+
 export const projects: Project[] = [
   {
     id: "hemolink",
@@ -91,43 +207,82 @@ export const projects: Project[] = [
     subtitle: "AI-Powered Blood Donor Platform",
     year: "2026",
     description:
-      "An AI-powered blood donor platform combining location-based matching, machine learning eligibility scoring, NLP-based health analysis, and explainable recommendations.",
+      "An AI-powered blood donor platform designed to improve donor discovery and matching — location-based search, machine learning eligibility scoring, and NLP health analysis, with an explanation behind every recommendation.",
     problem:
       "Finding a compatible, eligible donor during an emergency is a manual search. Eligibility depends on health history that nobody has time to read, and proximity that nobody has time to compute.",
     solution:
       "A platform that scores donor eligibility with a machine learning model, parses health context with NLP, ranks candidates by location, and surfaces an explanation for every recommendation rather than an opaque score.",
     architecture: [
-      "React client for donors and requesters",
-      "FastAPI service hosting the eligibility scoring model",
-      "Node.js API layer over MongoDB for records and matching",
+      "Location-based donor discovery and matching",
+      "FastAPI service hosting the ML eligibility scoring model",
       "Gemini for NLP-based health text analysis",
+      "Node.js API layer over MongoDB for records and matching",
+      "React client for donors and requesters",
       "Explainability layer attached to every recommendation",
     ],
     technologies: [
       "Python",
       "FastAPI",
+      "Machine Learning",
+      "NLP",
+      "Gemini",
       "Node.js",
       "MongoDB",
       "React",
-      "Gemini",
     ],
     github: "https://github.com/akilaymaan/HemoLink",
     category: ["ai", "fullstack"],
     image: "/hemolink.png",
   },
   {
-    id: "darktalent",
-    name: "DarkTalent",
-    subtitle: "Privacy-Preserving Talent Credentials",
+    id: "openbucket",
+    name: "OpenBucket",
+    subtitle: "DeFi Loan Exit Automation on Monad",
     year: "2026",
     description:
-      "A privacy-preserving talent credential protocol built on Midnight Network. Prove you hold a credential, and that it meets a requirement, without revealing the credential itself.",
+      "A DeFi automation project on Monad. An Aave loan and a vault deposit live in one user-owned contract, and an automated keeper exits the position when a health-factor or deadline rule is hit.",
+    problem:
+      "A leveraged DeFi position needs watching. If the health factor slides while you are away, liquidation gets there first — and handing a bot control of your funds is a risk of its own.",
+    solution:
+      "Each user owns a contract that combines the Aave loan and vault deposit with exit rules they configure. A keeper watches Monad blocks and triggers the exit when a rule is met; repayment and collateral return stay under the user's control. The agent can trigger an exit, but it cannot redirect user funds.",
+    architecture: [
+      "User-owned contract combining Aave lending and vault deposits",
+      "Configurable exit rules — health-factor threshold and deadline",
+      "Automated keeper monitoring Monad blocks and triggering exits",
+      "User-controlled repayment and collateral-return workflows",
+      "Keeper permissions limited to triggering exits, never redirecting funds",
+    ],
+    technologies: [
+      "Monad",
+      "Aave V3",
+      "Smart Contracts",
+      "Keeper Automation",
+      "MetaMask",
+      "DeFi",
+    ],
+    testing: [
+      "Local unit tests",
+      "Aave V3 mainnet-fork integration tests",
+      "Keeper tests",
+      "MetaMask end-to-end flows",
+    ],
+    context: "Submitted to Monad Blitz by the Monad Foundation · Devcon Mumbai",
+    category: ["web3", "defi"],
+    flow: ["Aave V3 loan", "Vault deposit", "Keeper watch", "Rule-based exit"],
+  },
+  {
+    id: "darktalent",
+    name: "DarkTalent",
+    subtitle: "Privacy-Preserving Talent Protocol",
+    year: "2026",
+    description:
+      "A zero-knowledge credential protocol built around Midnight Network. Private commitments and ownership proofs verify a credential — and that it meets a requirement — without exposing the sensitive information behind it.",
     problem:
       "Verifying a candidate's credentials means handing over the underlying record — employer, dates, salary band, everything. The verifier learns far more than the single fact they actually needed.",
     solution:
       "A zero-knowledge credential protocol where a holder proves ownership of a credential and satisfies an eligibility predicate, while the underlying employment data stays private.",
     architecture: [
-      "Credential issuance anchored to the holder's identity",
+      "Private commitments to each issued credential",
       "Zero-knowledge ownership proof over the held credential",
       "Predicate circuits for eligibility without disclosure",
       "Verifier checks the proof, never the record",
@@ -135,11 +290,12 @@ export const projects: Project[] = [
     technologies: [
       "Midnight Network",
       "Zero-Knowledge Proofs",
+      "Private Commitments",
       "Smart Contracts",
       "Privacy-Preserving Credentials",
     ],
     github: "https://github.com/akilaymaan/darktalent",
-    category: ["web3", "zk"],
+    category: ["zk", "web3"],
     image: "/darktalent.png",
   },
   {
@@ -302,3 +458,6 @@ export const projects: Project[] = [
     image: "/crmapp.png",
   },
 ];
+
+/** Every project on the site, featured first. */
+export const allProjects = [...featuredProjects, ...projects];

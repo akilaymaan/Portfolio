@@ -343,6 +343,44 @@ main > section:not(:first-child) {
     background-size: 18px 18px;
     opacity: 0.6;
   }
+  /* Recognition badge: a quiet pill, or a solid one where it must be seen */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 100%;
+    padding: 7px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    font-family: var(--font-mono-plex), ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .badge-solid {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  /* Card visual for projects without a screenshot */
+  .project-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    /* bottom room keeps the steps clear of the card's open button */
+    padding: 18px 18px 56px;
+    background-color: var(--card);
+    background-image: radial-gradient(var(--line-soft) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
   .workflow-step {
     position: relative;
     border: 1px solid var(--line-soft);

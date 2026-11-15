@@ -39,7 +39,7 @@ export default function ProjectGrid() {
         <SectionHeader
           label="03 / Selected work"
           title="Less talk. More shipped."
-          lede="A collection of experiments turned into working products. Each one is open source, with a problem to solve and a story behind the code."
+          lede="From AI platforms to DeFi automation and zero-knowledge credentials — experiments turned into working products, each with a problem to solve and a story behind the code."
         />
         {/* filters */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">

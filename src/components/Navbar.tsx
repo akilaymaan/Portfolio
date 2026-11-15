@@ -27,9 +27,15 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    const sections = navSections
-      .map(({ id }) => document.getElementById(id))
-      .filter((element): element is HTMLElement => Boolean(element));
+    // Every top-level section takes part, so one without a nav item (the
+    // toolkit, say) clears the highlight instead of leaving the previous one lit.
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("main > section[id]"),
+    );
+    const navFor = (id: string) =>
+      navSections.find(
+        (section) => section.id === id || section.match?.includes(id),
+      )?.id ?? "";
     let frame = 0;
     const update = () => {
       const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
@@ -38,7 +44,7 @@ export default function Navbar() {
         : sections
             .filter((element) => element.getBoundingClientRect().top <= 180)
             .sort((a, b) => b.offsetTop - a.offsetTop)[0];
-      setActive(current?.id ?? "");
+      setActive(current ? navFor(current.id) : "");
       frame = 0;
     };
     const schedule = () => {

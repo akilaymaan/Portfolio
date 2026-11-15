@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { usePrefersReducedMotion } from "./ThemeProvider";
-import { ArrowUpRight, Trophy, X } from "lucide-react";
+import { ArrowUpRight, Award, Flag, Trophy, X } from "lucide-react";
 import { Github } from "./ui/BrandIcons";
 import type { Project } from "@/data/projects";
 import { EASE } from "@/lib/anim";
@@ -131,6 +131,26 @@ export default function ProjectModal({
                   </p>
                 </section>
               </div>
+              {project.contributions && (
+                <section>
+                  <h3 className="label mb-3">
+                    {project.contributionsLabel ?? "What I built"}
+                  </h3>
+                  <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+                    {project.contributions.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-baseline gap-2.5 text-[13px] leading-relaxed text-muted"
+                      >
+                        <span aria-hidden className="text-accent">
+                          ↳
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
               <section>
                 <h3 className="label mb-3">Architecture</h3>
                 <ol className="divide-y divide-line-soft">
@@ -156,27 +176,93 @@ export default function ProjectModal({
                   ))}
                 </div>
               </section>
-              {project.achievement && (
-                <p className="flex items-center gap-3 rounded-xl border border-line bg-surface p-4 text-xs text-accent">
-                  <Trophy size={16} />
-                  {project.achievement}
+              {project.testing && (
+                <section>
+                  <h3 className="label mb-3">Testing</h3>
+                  <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+                    {project.testing.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-baseline gap-2.5 text-[13px] leading-relaxed text-muted"
+                      >
+                        <span aria-hidden className="text-accent">
+                          ↳
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {project.recognition && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-line bg-surface p-4">
+                  {project.recognition.badge === "Winner" ? (
+                    <Trophy size={16} className="text-accent" />
+                  ) : (
+                    <Award size={16} className="text-accent" />
+                  )}
+                  <p className="min-w-0 flex-1 text-xs">
+                    <span className="font-medium text-ink">
+                      {project.recognition.badge}
+                    </span>
+                    <span className="text-muted">
+                      {" "}
+                      — {project.recognition.event}
+                    </span>
+                  </p>
+                  {project.recognition.href && (
+                    <a
+                      href={project.recognition.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-10 items-center gap-1.5 text-xs font-medium text-accent"
+                    >
+                      <span className="link-underline">
+                        {project.recognition.hrefLabel ??
+                          "Official announcement"}
+                      </span>
+                      <ArrowUpRight size={12} />
+                    </a>
+                  )}
+                </div>
+              )}
+              {project.context && (
+                <p className="flex items-center gap-3 rounded-xl border border-line-soft p-4 text-xs text-muted">
+                  <Flag size={15} className="shrink-0 text-accent" />
+                  {project.context}
                 </p>
               )}
             </div>
           </div>
           {/* footer */}
-          <div className="shrink-0 border-t border-line-soft px-5 py-4 sm:px-8">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-10 items-center gap-2.5 text-[13px] font-medium text-accent"
-            >
-              <Github size={15} />
-              <span className="link-underline">View source on GitHub</span>
-              <ArrowUpRight size={13} />
-            </a>
-          </div>
+          {project.github || project.links?.length ? (
+            <div className="flex shrink-0 flex-wrap gap-x-6 border-t border-line-soft px-5 py-4 sm:px-8">
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-10 items-center gap-2.5 text-[13px] font-medium text-accent"
+                >
+                  <Github size={15} />
+                  <span className="link-underline">View source on GitHub</span>
+                  <ArrowUpRight size={13} />
+                </a>
+              )}
+              {project.links?.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-10 items-center gap-2 text-[13px] font-medium text-accent"
+                >
+                  <span className="link-underline">{link.label}</span>
+                  <ArrowUpRight size={13} />
+                </a>
+              ))}
+            </div>
+          ) : null}
         </motion.div>
       )}
     </dialog>

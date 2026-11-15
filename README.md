@@ -21,7 +21,8 @@ src/
   app/            layout, page, metadata, sitemap/robots, OG image
   components/     sections (Hero, Builds, Experience, case studies, Projects, …)
     ui/           shared primitives (Reveal, Magnetic, SectionHeader, BrandIcons)
-  data/           site.ts, projects.ts, experience.ts, techstack.ts, builds.ts, certificates.ts
+  data/           site.ts, experience.ts, projects.ts, recognition.ts, community.ts,
+                  techstack.ts, builds.ts, certificates.ts, resume.ts
   lib/anim.ts     shared easing + motion variants
 ```
 

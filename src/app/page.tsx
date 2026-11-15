@@ -1,11 +1,12 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import ObsiLoomSection from "@/components/ObsiLoomSection";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
-import NebulaCaseStudy from "@/components/NebulaCaseStudy";
+import FeaturedProjects from "@/components/FeaturedProjects";
 import ProjectGrid from "@/components/ProjectGrid";
-import TechStack from "@/components/TechStack";
+import ObsiLoomSection from "@/components/ObsiLoomSection";
 import Achievements from "@/components/Achievements";
+import Community from "@/components/Community";
+import TechStack from "@/components/TechStack";
 import Certificates from "@/components/Certificates";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -21,11 +22,12 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <ExperienceTimeline />
-        <NebulaCaseStudy />
+        <FeaturedProjects />
         <ProjectGrid />
         <ObsiLoomSection />
-        <TechStack />
         <Achievements />
+        <Community />
+        <TechStack />
         <Certificates />
         <Contact />
       </main>

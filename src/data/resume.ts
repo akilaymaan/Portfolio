@@ -1,11 +1,11 @@
-import { site } from "./site";
+import { site, education } from "./site";
 
 export const resume = {
   pdf: "/akil-ayman-resume.pdf",
   name: site.name,
-  role: "AI Engineer & Builder",
+  role: site.role,
   summary:
-    "AI Engineer and builder focused on LLM applications, automation, full-stack systems, and zero-knowledge Web3 infrastructure.",
+    "AI engineer, Web3 developer, and Stellar Ambassador building AI agents, AI-native products, and zero-knowledge Web3 infrastructure. Co-founder of EVRA, Stellar BuildStation hackathon winner, and Arc special mention at ETHGlobal Mumbai.",
   contacts: [
     { label: site.location },
     { label: site.email, href: `mailto:${site.email}` },
@@ -16,22 +16,48 @@ export const resume = {
   ] as { label: string; href?: string }[],
   skills: [
     {
-      label: "AI & Machine Learning",
+      label: "AI / Machine Learning",
       items:
-        "LLM application development, RAG pipeline design, FAISS vector stores, autonomous AI agents, MCP integrations, fine-tuning (QLoRA, Unsloth), scoring/ranking algorithms, prompt engineering",
+        "LLM applications, AI agents, RAG, embeddings, FAISS, prompt engineering, MCP, NLP, QLoRA / Unsloth, ranking and scoring algorithms",
     },
     {
-      label: "Cloud & Infrastructure",
+      label: "Backend / Cloud",
       items:
-        "GCP (Cloud Run, Vertex AI, Cloud Storage), Docker, microservice architecture, CI/CD pipelines, REST API design, API gateway patterns, Linux/bash scripting",
+        "Python, FastAPI, Flask, REST APIs, PostgreSQL, MongoDB, Docker, GCP (Cloud Run, Vertex AI), microservices, CI/CD",
     },
     {
-      label: "Full-Stack Development",
+      label: "Frontend",
+      items: "TypeScript, JavaScript, React, Next.js",
+    },
+    {
+      label: "Automation",
+      items: "n8n, Zapier",
+    },
+    {
+      label: "Web3 / Blockchain",
       items:
-        "Python (FastAPI, Flask), JavaScript/TypeScript, Next.js, React, PostgreSQL, Firebase, n8n & Zapier automation",
+        "Rust, Solidity, Soroban, Uniswap v4, zero-knowledge proofs, smart contracts, DeFi",
     },
   ],
   experience: [
+    {
+      role: "Ambassador",
+      company: "Stellar Blockchain",
+      period: "Nov 2026 – Present",
+      points: [
+        "Selected as an Ambassador to represent and promote the Stellar ecosystem and its developer opportunities.",
+        "Share ecosystem initiatives, learning resources, and events, and engage students, developers, and Web3 communities around Stellar tools.",
+      ],
+    },
+    {
+      role: "Co-Founder & AI Engineer",
+      company: "EVRA",
+      period: "2026 – Present",
+      points: [
+        "Co-building EVRA, an AI-native creator–brand partnership platform, and contributing to its technical direction.",
+        "Designing AI-agent-driven workflows for creator discovery, brand matching, partner evaluation, deal coordination, and human-approved AI negotiation.",
+      ],
+    },
     {
       role: "Founder & AI Automation Engineer",
       company: "ObsiLoom",
@@ -46,8 +72,8 @@ export const resume = {
       company: "Shri Raja Ramtek FPO Ltd.",
       period: "Jun 2026 – Jul 2026",
       points: [
-        "Applied AI and machine learning techniques to practical agricultural and business use cases.",
-        "Worked with data processing and AI-based workflows to support operational decision-making.",
+        "Contributed to AI/ML-related tasks and data processing, exploring practical AI and automation opportunities in agricultural and business operations.",
+        "Translated business requirements into technical tasks and data-driven workflows.",
       ],
     },
   ],
@@ -56,8 +82,16 @@ export const resume = {
       name: "Nebula",
       tagline: "Verifiable Compute Layer for Stellar",
       points: [
-        "Built a zero-knowledge verifiable compute layer for Stellar that executes computational workloads off-chain and verifies results on-chain.",
-        "Developed Rust/Axum backend services, PostgreSQL persistence, job orchestration, RISC Zero proof generation, and Soroban verification infrastructure.",
+        "Built a zero-knowledge verifiable compute system for Stellar that executes computational workloads off-chain and verifies results on-chain through Soroban.",
+        "Developed Rust/Axum services, PostgreSQL job and event records, RISC Zero proof workflows, prover/verifier interfaces, and live job-status updates.",
+      ],
+    },
+    {
+      name: "Dabba",
+      tagline: "Stock-Basket Trading Protocol",
+      points: [
+        "Tokenized basket of NVDA, AAPL, MSFT, and USDC built at ETHGlobal Mumbai on Uniswap v4 hook pools with a shared reserve and dynamic swap fees.",
+        "Chainlink CRE price and oracle workflows; received an Arc Special Mention at ETHGlobal Mumbai.",
       ],
     },
     {
@@ -69,11 +103,19 @@ export const resume = {
       ],
     },
     {
+      name: "OpenBucket",
+      tagline: "DeFi Loan Exit Automation on Monad",
+      points: [
+        "Combined Aave lending and vault deposits in a user-owned contract with configurable health-factor and deadline exit rules; submitted to Monad Blitz.",
+        "Automated keeper monitors Monad blocks and triggers exits without being able to redirect user funds; covered by unit, Aave V3 mainnet-fork, keeper, and MetaMask end-to-end tests.",
+      ],
+    },
+    {
       name: "DarkTalent",
       tagline: "Privacy-Preserving Talent Protocol",
       points: [
-        "Built a zero-knowledge talent credential protocol using Midnight Network to prove credential ownership and eligibility without exposing sensitive employment information.",
-        "Implemented privacy-preserving credential commitments, ZK ownership proofs, and automated protocol testing.",
+        "Built a zero-knowledge talent credential protocol around Midnight Network to prove credential ownership and eligibility without exposing sensitive employment information.",
+        "Implemented private credential commitments, ZK ownership proofs, and automated protocol testing.",
       ],
     },
     {
@@ -87,14 +129,31 @@ export const resume = {
   ],
   achievements: [
     {
-      title: "Web3 Hackathon Winner — Stellar BuildStation, Kozhikode",
+      title: "Winner — Stellar BuildStation Hackathon, Kozhikode",
       detail:
-        "Won with Nebula, a zero-knowledge verifiable compute layer for Stellar that enables computationally intensive workloads to execute off-chain while producing cryptographic proofs for on-chain verification through Soroban.",
+        "Won with Nebula, a zero-knowledge verifiable compute layer for Stellar that executes intensive workloads off-chain and verifies their proofs on-chain through Soroban.",
     },
     {
-      title: "Stellar / Web3 Development",
+      title: "Arc Special Mention — ETHGlobal Mumbai",
       detail:
-        "Built and deployed multiple applications and smart contracts using Stellar, Soroban, Rust, and zero-knowledge technologies.",
+        "Dabba, a stock-basket protocol on Uniswap v4, was named one of Arc's special mentions at ETHGlobal Mumbai.",
+    },
+    {
+      title: "Stellar Ambassador",
+      detail:
+        "Selected as an Ambassador associated with the Stellar ecosystem, focused on developer awareness, ecosystem promotion, and community engagement.",
+    },
+  ],
+  community: [
+    {
+      title: "Devcon 8, Mumbai",
+      detail:
+        "Engaged with the global Web3 ecosystem — founders, developers, sponsors, and protocol and developer-tool teams.",
+    },
+    {
+      title: "India Blockchain Week",
+      detail:
+        "Networked with founders, builders, sponsors, and blockchain product teams, and explored real-world blockchain applications.",
     },
   ],
   certifications: [
@@ -104,7 +163,7 @@ export const resume = {
     { name: "IBM Watson Studio", issuer: "IBM" },
   ],
   education: {
-    institution: "Srinivas University",
-    degree: "B.Tech. in Artificial Intelligence & Machine Learning",
+    institution: education.institution,
+    degree: `${education.degree} · ${education.status}`,
   },
 };

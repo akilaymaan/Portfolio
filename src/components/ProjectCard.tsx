@@ -4,7 +4,7 @@ import { forwardRef } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { usePrefersReducedMotion } from "./ThemeProvider";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight, Award, Plus } from "lucide-react";
 import { Github } from "./ui/BrandIcons";
 import type { Project } from "@/data/projects";
 import { EASE } from "@/lib/anim";
@@ -34,7 +34,7 @@ const ProjectCard = forwardRef<
           {/* visual */}
           <div className="project-visual w-full border-b border-line-soft">
             <div className="project-screenshot">
-              {project.image && (
+              {project.image ? (
                 <Image
                   src={project.image}
                   alt={`${project.name} project preview`}
@@ -43,6 +43,14 @@ const ProjectCard = forwardRef<
                   sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 370px"
                   className={`transition-transform duration-700 motion-safe:group-hover:scale-[1.035] ${project.imageFit === "contain" ? "object-contain p-6" : "object-cover object-top"}`}
                 />
+              ) : (
+                <ProjectCover project={project} />
+              )}
+              {project.recognition && (
+                <span className="badge badge-solid absolute left-3 top-3 shadow-sm">
+                  <Award size={11} strokeWidth={2} />
+                  {project.recognition.badge}
+                </span>
               )}
               <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full border border-line bg-card text-accent shadow-sm transition-colors group-hover:bg-accent group-hover:text-accent-ink">
                 <Plus size={16} />
@@ -70,7 +78,9 @@ const ProjectCard = forwardRef<
             </p>
           </div>
         </button>
-        <div className="mx-6 flex flex-wrap gap-1.5 border-t border-line-soft pt-4">
+        <div
+          className={`mx-6 flex flex-wrap gap-1.5 border-t border-line-soft pt-4 ${project.github ? "" : "mb-6"}`}
+        >
           {project.technologies.slice(0, 3).map((technology) => (
             <span className="chip" key={technology}>
               {technology}
@@ -78,20 +88,46 @@ const ProjectCard = forwardRef<
           ))}
         </div>
         {/* github — outside the button so it stays a real link */}
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`${project.name} on GitHub`}
-          className="mx-6 mb-4 mt-2 inline-flex min-h-11 items-center gap-2 self-start text-[11px] text-muted transition-colors hover:text-accent"
-        >
-          <Github size={13} />
-          <span className="link-underline">View source</span>
-          <ArrowUpRight size={12} />
-        </a>
+        {project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${project.name} on GitHub`}
+            className="mx-6 mb-4 mt-2 inline-flex min-h-11 items-center gap-2 self-start text-[11px] text-muted transition-colors hover:text-accent"
+          >
+            <Github size={13} />
+            <span className="link-underline">View source</span>
+            <ArrowUpRight size={12} />
+          </a>
+        )}
       </div>
     </motion.article>
   );
 });
+
+/** A typographic cover for projects that have no screenshot yet. */
+function ProjectCover({ project }: { project: Project }) {
+  return (
+    <div className="project-cover" aria-hidden>
+      <p className="mono text-[10px] uppercase tracking-widest text-muted">
+        {project.name} / {project.category.join(" · ")}
+      </p>
+      {project.flow && (
+        <ol className="grid grid-cols-2 gap-2">
+          {project.flow.map((step, index) => (
+            <li
+              key={step}
+              className="flex items-baseline gap-2 rounded-md border border-line bg-paper px-2.5 py-2"
+            >
+              <span className="mono text-[9px] text-accent">0{index + 1}</span>
+              <span className="mono text-[10px] text-ink">{step}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}
 
 export default ProjectCard;

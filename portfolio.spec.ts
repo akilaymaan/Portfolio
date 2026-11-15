@@ -113,7 +113,7 @@ test("project filtering and modal keyboard navigation work", async ({
   await projects.getByRole("button", { name: "AI", exact: true }).click();
   await expect(projects.locator("article")).toHaveCount(2);
   await projects.getByRole("button", { name: "All", exact: true }).click();
-  await expect(projects.locator("article")).toHaveCount(7);
+  await expect(projects.locator("article")).toHaveCount(8);
   const trigger = page.getByRole("button", {
     name: "Open case study for HemoLink",
   });
@@ -218,6 +218,41 @@ test("hero, case study disclosure, and copy email interactions work", async ({
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     "akilaymaan@gmail.com",
   );
+});
+
+test("featured projects and recognition link to their official sources", async ({
+  page,
+}) => {
+  const arc = "https://x.com/arc/status/2120592401853276396";
+  const showcase = "https://ethglobal.com/showcase/dabba-24kbh";
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await visit(page, "/");
+  const dabba = page.locator("#dabba");
+  await expect(dabba.locator(".badge")).toHaveText(/Arc Special Mention/i);
+  await expect(
+    dabba.getByRole("link", { name: "Arc's announcement" }),
+  ).toHaveAttribute("href", arc);
+  await expect(
+    dabba.getByRole("link", { name: "ETHGlobal showcase" }),
+  ).toHaveAttribute("href", showcase);
+  await expect(page.locator("#nebula .badge")).toHaveText(/Winner/i);
+  const recognition = page.locator("#achievements");
+  await expect(recognition.getByRole("listitem")).toHaveCount(3);
+  await expect(
+    recognition.getByRole("link", { name: "Arc's announcement" }),
+  ).toHaveAttribute("href", arc);
+  await page.locator("#dabba summary").click();
+  await expect(
+    page.locator("#dabba").getByRole("heading", { name: "Testing" }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Open case study for OpenBucket" })
+    .click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText(/Monad Blitz/)).toBeVisible();
+  await expect(dialog.getByRole("link")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
 });
 
 test("project dialog fits a short mobile screen and restores page interaction", async ({

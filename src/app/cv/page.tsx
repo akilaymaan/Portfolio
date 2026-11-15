@@ -160,6 +160,18 @@ export default function CvPage() {
                 </ul>
               </CvSection>
 
+              <CvSection title="Ecosystem & Community">
+                <ul className="list-disc space-y-2.5 pl-5 text-[14px] leading-relaxed marker:text-muted">
+                  {resume.community.map((item) => (
+                    <li key={item.title}>
+                      <strong className="font-semibold">{item.title}</strong>
+                      {": "}
+                      {item.detail}
+                    </li>
+                  ))}
+                </ul>
+              </CvSection>
+
               <CvSection title="Certifications">
                 <ul className="list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed marker:text-muted">
                   {resume.certifications.map((cert) => (
