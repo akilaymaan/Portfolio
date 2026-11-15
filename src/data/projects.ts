@@ -172,7 +172,7 @@ export const dabba: Project = {
     "Foundry unit, fuzz, and invariant tests for the contracts",
     "Playwright suite driving the live app with a real wallet on Arc testnet",
   ],
-  github: "https://github.com/fahmmin/Tiffin-Fi",
+  github: "https://github.com/akilaymaan/Tiffin-Fi",
   links: [
     { label: "ETHGlobal showcase", href: DABBA_SHOWCASE },
     { label: "Live demo", href: "https://dabbafi.vercel.app" },
@@ -240,7 +240,7 @@ export const openBucket: Project = {
   ],
   context:
     "Built for the Monad Blitz Hackathon, organized by the Monad Foundation during Devcon Mumbai",
-  github: "https://github.com/fahmmin/open-bucket",
+  github: "https://github.com/akilaymaan/open-bucket",
   category: ["web3", "defi"],
   featured: true,
   image: "/openbucket.png",

@@ -235,6 +235,9 @@ test("featured projects and recognition link to their official sources", async (
   await expect(
     dabba.getByRole("link", { name: "ETHGlobal showcase" }),
   ).toHaveAttribute("href", showcase);
+  await expect(
+    dabba.getByRole("link", { name: "Explore the source" }),
+  ).toHaveAttribute("href", "https://github.com/akilaymaan/Tiffin-Fi");
   await expect(page.locator("#nebula .badge")).toHaveText(/Winner/i);
   const recognition = page.locator("#achievements");
   await expect(recognition.getByRole("listitem")).toHaveCount(3);
@@ -251,7 +254,7 @@ test("featured projects and recognition link to their official sources", async (
   await expect(openBucket.locator(".badge")).toHaveCount(0);
   await expect(
     openBucket.getByRole("link", { name: "Explore the source" }),
-  ).toHaveAttribute("href", "https://github.com/fahmmin/open-bucket");
+  ).toHaveAttribute("href", "https://github.com/akilaymaan/open-bucket");
   await openBucket.locator("summary").click();
   await expect(
     openBucket.getByRole("heading", { name: "Testing" }),
