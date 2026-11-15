@@ -260,6 +260,47 @@ export const featuredProjects = [nebula, dabba, openBucket];
 
 export const projects: Project[] = [
   {
+    id: "volo",
+    name: "Volo",
+    subtitle: "AI Voice Interviews in 11 Indian Languages",
+    year: "2026",
+    description:
+      "An open-source AI voice interviewer. Paste a job description and Claude drafts the questions; each candidate has a live voice interview with real follow-ups in English or ten Indian languages, and recruiters get a scored report with the recording and transcript.",
+    problem:
+      "First-round screening eats recruiter hours, and it usually happens in one language — so candidates are judged on their English as much as on what they know.",
+    solution:
+      "Volo runs the first round. Claude generates questions from the job description; during the call, Sarvam speech-to-text transcribes each answer, Claude decides whether to follow up, move on, or wrap up, and Sarvam text-to-speech voices the reply. When the call ends, Claude scores the interview in the background and builds a report with scores, a hiring recommendation, quotes, and audio-linked evidence.",
+    architecture: [
+      "Interview editor: Claude generates questions from a pasted or attached job description",
+      "Live voice loop: Sarvam saaras speech-to-text → Claude interviewer → Sarvam bulbul text-to-speech",
+      "Interviewer personas with Sarvam voices and tunable empathy, depth, rapport, and pace",
+      "Background scoring with Claude: overall and communication scores, strengths, gaps, per-question summaries",
+      "Reports with recordings, transcripts, and audio-linked evidence; review inbox and analytics",
+      "Full-stack Next.js app on PostgreSQL via Drizzle ORM, with Better Auth",
+    ],
+    technologies: [
+      "Claude API",
+      "Sarvam AI",
+      "Next.js",
+      "TypeScript",
+      "Speech-to-Text",
+      "Text-to-Speech",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Better Auth",
+      "Tailwind CSS",
+    ],
+    testing: [
+      "Vitest unit tests across interviews, recordings, invitations, and deployment",
+      "Playwright end-to-end tests for the interview flow, candidate UI, and mobile layouts",
+      "CI on GitHub Actions: lint, typecheck, unit tests, build, and end-to-end",
+    ],
+    github: "https://github.com/akilaymaan/volo",
+    links: [{ label: "Live demo", href: "https://volo-delta.vercel.app" }],
+    category: ["ai", "fullstack"],
+    image: "/volo.png",
+  },
+  {
     id: "hemolink",
     name: "HemoLink",
     subtitle: "AI-Powered Blood Donor Platform",
