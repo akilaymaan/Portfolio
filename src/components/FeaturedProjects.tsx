@@ -49,13 +49,36 @@ function FeaturedProject({
 
   return (
     <article id={project.id} aria-labelledby={`${project.id}-title`}>
-      {/* top-aligned columns; on large screens the visual stays in view while
-          the (taller) text column scrolls past it */}
+      {/* Small screens read top to bottom: heading, visual, then the details.
+          Large screens put the heading and details in one column beside the
+          visual, which spans both rows and stays in view while they scroll. */}
       <div
-        className={`grid items-start gap-8 lg:gap-12 ${reverse ? "lg:grid-cols-[0.85fr_1.15fr]" : "lg:grid-cols-[1.15fr_0.85fr]"}`}
+        className={`grid items-start gap-8 lg:gap-x-12 lg:gap-y-0 ${reverse ? "lg:grid-cols-[0.85fr_1.15fr]" : "lg:grid-cols-[1.15fr_0.85fr]"}`}
       >
         <Reveal
-          className={`min-w-0 lg:sticky lg:top-28 ${reverse ? "lg:order-2" : ""}`}
+          delay={0.1}
+          className={`min-w-0 lg:row-start-1 ${reverse ? "lg:col-start-1" : "lg:col-start-2"}`}
+        >
+          {recognition && (
+            <span className="badge badge-solid mb-5">
+              <RecognitionIcon size={12} strokeWidth={2} />
+              {recognition.badge}
+            </span>
+          )}
+          <span className="label block text-accent">{label}</span>
+          <h3
+            id={`${project.id}-title`}
+            className="mt-4 text-5xl font-medium tracking-[-0.055em]"
+          >
+            {project.name}
+            <span className="text-accent">.</span>
+          </h3>
+          <p className="mt-3 text-[13px] font-medium text-ink">
+            {project.subtitle}
+          </p>
+        </Reveal>
+        <Reveal
+          className={`min-w-0 lg:sticky lg:top-28 lg:row-span-2 lg:row-start-1 lg:self-start ${reverse ? "lg:col-start-2" : "lg:col-start-1"}`}
         >
           <div className="featured-frame">
             {visual}
@@ -94,25 +117,11 @@ function FeaturedProject({
             )}
           </div>
         </Reveal>
-        <Reveal delay={0.1} className="min-w-0">
-          {recognition && (
-            <span className="badge badge-solid mb-5">
-              <RecognitionIcon size={12} strokeWidth={2} />
-              {recognition.badge}
-            </span>
-          )}
-          <span className="label block text-accent">{label}</span>
-          <h3
-            id={`${project.id}-title`}
-            className="mt-4 text-5xl font-medium tracking-[-0.055em]"
-          >
-            {project.name}
-            <span className="text-accent">.</span>
-          </h3>
-          <p className="mt-3 text-[13px] font-medium text-ink">
-            {project.subtitle}
-          </p>
-          <p className="mt-4 text-[15px] leading-[1.85] text-muted">
+        <Reveal
+          delay={0.15}
+          className={`min-w-0 lg:row-start-2 ${reverse ? "lg:col-start-1" : "lg:col-start-2"}`}
+        >
+          <p className="text-[15px] leading-[1.85] text-muted lg:mt-4">
             {project.description}
           </p>
           {project.contributions && (
