@@ -85,10 +85,28 @@ export default function CvPage() {
                 </address>
               </header>
 
-              <CvSection title="Summary">
+              <CvSection title="Profile">
                 <p className="max-w-[62ch] text-[14px] leading-relaxed">
                   {resume.summary}
                 </p>
+              </CvSection>
+
+              <CvSection title="Technical Skills">
+                <dl className="space-y-4">
+                  {resume.skills.map((group) => (
+                    <div
+                      key={group.label}
+                      className="grid gap-1 sm:grid-cols-[190px_1fr] sm:gap-6"
+                    >
+                      <dt className="mono pt-0.5 text-[10px] tracking-[0.1em] text-muted uppercase">
+                        {group.label}
+                      </dt>
+                      <dd className="text-[14px] leading-relaxed">
+                        {group.items}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </CvSection>
 
               <CvSection title="Experience">
@@ -113,42 +131,31 @@ export default function CvPage() {
                 </div>
               </CvSection>
 
-              <CvSection title="Technical Skills">
-                <dl className="space-y-4">
-                  {resume.skills.map((group) => (
-                    <div
-                      key={group.label}
-                      className="grid gap-1 sm:grid-cols-[190px_1fr] sm:gap-6"
-                    >
-                      <dt className="mono pt-0.5 text-[10px] tracking-[0.1em] text-muted uppercase">
-                        {group.label}
-                      </dt>
-                      <dd className="text-[14px] leading-relaxed">
-                        {group.items}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </CvSection>
-
               <CvSection title="Selected Projects">
                 <div className="space-y-7">
                   {resume.projects.map((project) => (
                     <div key={project.name}>
-                      <h3 className="text-[15px] font-semibold tracking-tight">
-                        {project.name}
-                        <span className="font-normal text-muted">
-                          {" "}
-                          — {project.tagline}
-                        </span>
-                      </h3>
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <h3 className="text-[15px] font-semibold tracking-tight">
+                          {project.name}
+                          <span className="font-normal text-muted">
+                            {" "}
+                            — {project.tagline}
+                          </span>
+                        </h3>
+                        {project.note && (
+                          <p className="mono text-[11px] whitespace-nowrap text-muted">
+                            {project.note}
+                          </p>
+                        )}
+                      </div>
                       <BulletList points={project.points} />
                     </div>
                   ))}
                 </div>
               </CvSection>
 
-              <CvSection title="Achievements & Recognition">
+              <CvSection title="Achievements & Community">
                 <ul className="list-disc space-y-2.5 pl-5 text-[14px] leading-relaxed marker:text-muted">
                   {resume.achievements.map((item) => (
                     <li key={item.title.slice(0, 40)}>
@@ -160,25 +167,10 @@ export default function CvPage() {
                 </ul>
               </CvSection>
 
-              <CvSection title="Ecosystem & Community">
-                <ul className="list-disc space-y-2.5 pl-5 text-[14px] leading-relaxed marker:text-muted">
-                  {resume.community.map((item) => (
-                    <li key={item.title}>
-                      <strong className="font-semibold">{item.title}</strong>
-                      {": "}
-                      {item.detail}
-                    </li>
-                  ))}
-                </ul>
-              </CvSection>
-
               <CvSection title="Certifications">
                 <ul className="list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed marker:text-muted">
                   {resume.certifications.map((cert) => (
-                    <li key={cert.name}>
-                      {cert.name}
-                      <span className="text-muted"> — {cert.issuer}</span>
-                    </li>
+                    <li key={cert}>{cert}</li>
                   ))}
                 </ul>
               </CvSection>

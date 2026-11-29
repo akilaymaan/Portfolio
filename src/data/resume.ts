@@ -5,38 +5,31 @@ export const resume = {
   name: site.name,
   role: site.role,
   summary:
-    "AI engineer, Web3 developer, and Stellar Ambassador building AI agents, AI-native products, and zero-knowledge Web3 infrastructure. Co-founder of EVRA, Stellar BuildStation hackathon winner, and Arc special mention at ETHGlobal Mumbai.",
+    "AI Engineer and Software Developer building LLM-powered applications, autonomous agents, and full-stack systems. Experienced in RAG, AI workflows, backend engineering, and Web3 infrastructure, with hands-on experience delivering production-oriented projects and hackathon-winning solutions.",
   contacts: [
     { label: site.location },
     { label: site.email, href: `mailto:${site.email}` },
-    { label: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
     { label: "linkedin.com/in/akilayman", href: site.linkedin },
+    { label: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
     { label: "github.com/akilaymaan", href: site.github },
+    { label: "x.com/akilaymaan", href: site.x },
     { label: "akilaymaan.me", href: site.website },
   ] as { label: string; href?: string }[],
   skills: [
     {
-      label: "AI / Machine Learning",
+      label: "AI / ML",
       items:
-        "LLM applications, AI agents, RAG, embeddings, FAISS, prompt engineering, MCP, NLP, QLoRA / Unsloth, ranking and scoring algorithms",
+        "LLM applications, AI agents, RAG, embeddings, FAISS, prompt engineering, MCP, NLP, QLoRA / Unsloth, ranking and scoring",
     },
     {
       label: "Backend / Cloud",
       items:
-        "Python, FastAPI, Flask, REST APIs, PostgreSQL, MongoDB, Docker, GCP (Cloud Run, Vertex AI), microservices, CI/CD",
+        "Python, FastAPI, Flask, REST APIs, PostgreSQL, MongoDB, Docker, GCP (Cloud Run, Vertex AI, Storage), microservices, CI/CD",
     },
     {
-      label: "Frontend",
-      items: "TypeScript, JavaScript, React, Next.js",
-    },
-    {
-      label: "Automation",
-      items: "n8n, Zapier",
-    },
-    {
-      label: "Web3 / Blockchain",
+      label: "Frontend / Tools / Web3",
       items:
-        "Rust, Solidity, Soroban, Uniswap v4, zero-knowledge proofs, smart contracts, DeFi",
+        "TypeScript, JavaScript, React, Next.js, Git, n8n, Zapier, Rust, Solidity, Soroban, Uniswap v4, zero-knowledge proofs",
     },
   ],
   experience: [
@@ -45,8 +38,8 @@ export const resume = {
       company: "Stellar Blockchain",
       period: "Nov 2026 – Present",
       points: [
-        "Selected as an Ambassador to represent and promote the Stellar ecosystem and its developer opportunities.",
-        "Share ecosystem initiatives, learning resources, and events, and engage students, developers, and Web3 communities around Stellar tools.",
+        "Represent and promote the Stellar ecosystem to students, developers, and Web3 communities, highlighting its network, ecosystem initiatives, and developer opportunities.",
+        "Support community awareness through outreach and event promotion, connecting builders with Stellar learning resources, tools, and opportunities to get involved.",
       ],
     },
     {
@@ -54,17 +47,8 @@ export const resume = {
       company: "EVRA",
       period: "2026 – Present",
       points: [
-        "Co-building EVRA, an AI-native creator–brand partnership platform, and contributing to its technical direction.",
-        "Designing AI-agent-driven workflows for creator discovery, brand matching, partner evaluation, deal coordination, and human-approved AI negotiation.",
-      ],
-    },
-    {
-      role: "Founder & AI Automation Engineer",
-      company: "ObsiLoom",
-      period: "2026 – Present",
-      points: [
-        "Building an AI automation agency focused on custom AI agents, intelligent workflows, and business process automation.",
-        "Developing AI-powered solutions for sales, operations, customer support, and repetitive business processes.",
+        "Co-building an AI-native creator–brand partnership platform, contributing to product direction and designing workflows for creator discovery, brand matching, and partner evaluation.",
+        "Developing agent-driven deal workflows for coordination and negotiation support, with human review and approval retained for important decisions.",
       ],
     },
     {
@@ -72,98 +56,85 @@ export const resume = {
       company: "Shri Raja Ramtek FPO Ltd.",
       period: "Jun 2026 – Jul 2026",
       points: [
-        "Contributed to AI/ML-related tasks and data processing, exploring practical AI and automation opportunities in agricultural and business operations.",
-        "Translated business requirements into technical tasks and data-driven workflows.",
+        "Contributed to AI/ML-related tasks and data processing, exploring how data-driven methods could support agricultural and business operations.",
+        "Helped translate practical business needs into technical tasks and workflow-automation opportunities.",
       ],
     },
   ],
   projects: [
     {
+      name: "HemoLink",
+      tagline: "AI-powered blood donor platform",
+      points: [
+        "Built donor discovery with location matching, ML eligibility scoring, and NLP analysis using FastAPI, Node.js, MongoDB, React, and Gemini.",
+      ],
+    },
+    {
       name: "Nebula",
       tagline: "Verifiable Compute Layer for Stellar",
       points: [
-        "Built a zero-knowledge verifiable compute system for Stellar that executes computational workloads off-chain and verifies results on-chain through Soroban.",
-        "Developed Rust/Axum services, PostgreSQL job and event records, RISC Zero proof workflows, prover/verifier interfaces, and live job-status updates.",
+        "Developed a Rust/Axum compute pipeline with PostgreSQL, RISC Zero proofs, and Soroban verification; winner of the Stellar BuildStation hackathon.",
       ],
     },
     {
       name: "Dabba",
-      tagline: "Stock-Basket Trading Protocol",
+      tagline: "Stock-basket trading protocol on Uniswap v4",
+      note: "ETHGlobal Showcase",
       points: [
-        "Tokenized basket of NVDA, AAPL, MSFT, and USDC built at ETHGlobal Mumbai on Uniswap v4 hook pools with a shared reserve and dynamic swap fees.",
-        "Chainlink CRE price and oracle workflows; received an Arc Special Mention at ETHGlobal Mumbai.",
-      ],
-    },
-    {
-      name: "HemoLink",
-      tagline: "AI-Powered Blood Donor Platform",
-      points: [
-        "Developed an AI-powered donor discovery platform combining location-based matching, machine learning eligibility scoring, NLP-based health analysis, and explainable recommendations.",
-        "Integrated Python/FastAPI ML services with a Node.js backend, MongoDB, React frontend, and Gemini-powered analysis.",
+        "Built a tokenized NVDA/AAPL/MSFT/USDC basket using Uniswap v4 hook pools and Chainlink CRE oracle workflows; received a Special Mention from ARC at ETHGlobal.",
       ],
     },
     {
       name: "OpenBucket",
-      tagline: "Automated DeFi Loan Exit Protocol",
+      tagline: "DeFi loan exit automation on Monad",
       points: [
-        "DeFi automation protocol on Monad combining Aave lending and vault deposits in user-owned smart contracts, with health-factor and deadline exit conditions; built for the Monad Blitz Hackathon (Monad Foundation).",
-        "Automated keeper monitors Monad blocks and triggers repayment and collateral return without being able to redirect user funds; covered by unit, Aave V3 mainnet-fork, keeper, and MetaMask end-to-end tests.",
+        "Designed a user-owned Aave/vault exit system with health-factor and deadline rules, plus an automated keeper; submitted to the Monad Foundation’s Monad Blitz hackathon.",
       ],
     },
-    {
-      name: "DarkTalent",
-      tagline: "Privacy-Preserving Talent Protocol",
-      points: [
-        "Built a zero-knowledge talent credential protocol around Midnight Network to prove credential ownership and eligibility without exposing sensitive employment information.",
-        "Implemented private credential commitments, ZK ownership proofs, and automated protocol testing.",
-      ],
-    },
-    {
-      name: "ColdChain Pay",
-      tagline: "IoT-Driven Stellar Payments",
-      points: [
-        "Developed a Stellar/Soroban logistics payment system connecting simulated IoT temperature data with automated micropayments.",
-        "Implemented oracle-driven payment triggers, inter-contract calls, and a dashboard for monitoring cold-chain conditions and payment flows.",
-      ],
-    },
-  ],
+  ] as { name: string; tagline: string; note?: string; points: string[] }[],
   achievements: [
     {
-      title: "Winner — Stellar BuildStation Hackathon, Kozhikode",
+      title: "Ambassador — Stellar Blockchain",
       detail:
-        "Won with Nebula, a zero-knowledge verifiable compute layer for Stellar that executes intensive workloads off-chain and verifies their proofs on-chain through Soroban.",
+        "Selected to represent and promote the Stellar ecosystem, sharing developer opportunities, ecosystem updates, and community initiatives with students and builders.",
     },
     {
-      title: "Arc Special Mention — ETHGlobal Mumbai",
+      title: "Stellar Ecosystem Engagement",
       detail:
-        "Dabba, a stock-basket protocol on Uniswap v4, was named one of Arc's special mentions at ETHGlobal Mumbai.",
+        "Supporting developer awareness and encouraging participation in the Stellar community through conversations, outreach, and event promotion.",
     },
     {
-      title: "Stellar Ambassador",
+      title: "Stellar BuildStation Hackathon Winner",
       detail:
-        "Selected as an Ambassador associated with the Stellar ecosystem, focused on developer awareness, ecosystem promotion, and community engagement.",
-    },
-  ],
-  community: [
-    {
-      title: "Devcon 8, Mumbai",
-      detail:
-        "Engaged with the global Web3 ecosystem — founders, developers, sponsors, and protocol and developer-tool teams.",
+        "Won with Nebula, a zero-knowledge verifiable compute layer for Stellar.",
     },
     {
-      title: "India Blockchain Week",
+      title: "ETHGlobal Mumbai — ARC Special Mention",
+      detail: "Dabba received a Special Mention from ARC; official recognition.",
+    },
+    {
+      title: "Devcon 8",
       detail:
-        "Networked with founders, builders, sponsors, and blockchain product teams, and explored real-world blockchain applications.",
+        "Networked with Web3 founders, developers, ecosystem teams, and sponsors; explored emerging protocols, developer tools, and blockchain products.",
+    },
+    {
+      title: "India Blockchain Week (IBW)",
+      detail:
+        "Connected with builders and industry participants, exchanged ideas, and learned about products and developments across the Web3 ecosystem.",
+    },
+    {
+      title: "Web3 Community Networking",
+      detail:
+        "Built connections across the ecosystem by engaging with project teams and exploring potential collaborations and technical opportunities.",
     },
   ],
   certifications: [
-    { name: "AWS Academy Cloud Foundations", issuer: "AWS Academy" },
-    { name: "Deep Learning with TensorFlow", issuer: "IBM" },
-    { name: "Watson Services — Rapid Development for AI", issuer: "IBM" },
-    { name: "IBM Watson Studio", issuer: "IBM" },
+    "AWS Academy Cloud Foundations",
+    "Deep Learning with TensorFlow (IBM)",
+    "IBM Watson Services / Watson Studio",
   ],
   education: {
     institution: education.institution,
-    degree: `${education.degree} · ${education.status}`,
+    degree: "B.Tech., Artificial Intelligence & Machine Learning (Final Year)",
   },
 };
