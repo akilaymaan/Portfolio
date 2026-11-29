@@ -5,7 +5,7 @@ export const resume = {
   name: site.name,
   role: site.role,
   summary:
-    "AI Engineer and Software Developer building LLM-powered applications, autonomous agents, and full-stack systems. Experienced in RAG, AI workflows, backend engineering, and Web3 infrastructure, with hands-on experience delivering production-oriented projects and hackathon-winning solutions.",
+    "Final-year B.Tech Artificial Intelligence and Machine Learning student with hands-on experience building LLM-powered applications, AI agents, backend systems and full-stack solutions. Hackathon winner and startup co-founder passionate about solving real-world problems through technology. Seeking a 3–4 month internship in AI, software engineering or IT.",
   contacts: [
     { label: site.location },
     { label: site.email, href: `mailto:${site.email}` },
@@ -63,6 +63,13 @@ export const resume = {
   ],
   projects: [
     {
+      name: "Volo",
+      tagline: "AI voice-interview platform",
+      points: [
+        "Built role-specific interview generation, adaptive voice interviews, transcripts, and candidate evaluation reports using Next.js, Claude, Drizzle ORM, and PostgreSQL; validated with unit, integration, and browser E2E tests.",
+      ],
+    },
+    {
       name: "HemoLink",
       tagline: "AI-powered blood donor platform",
       points: [
@@ -81,7 +88,7 @@ export const resume = {
       tagline: "Stock-basket trading protocol on Uniswap v4",
       note: "ETHGlobal Showcase",
       points: [
-        "Built a tokenized NVDA/AAPL/MSFT/USDC basket using Uniswap v4 hook pools and Chainlink CRE oracle workflows; received a Special Mention from ARC at ETHGlobal.",
+        "Built a tokenized NVDA/AAPL/MSFT/USDC basket using Uniswap v4 hook pools and Chainlink CRE oracle workflows; received a Special Mention from ARC at ETHGlobal Mumbai.",
       ],
     },
     {
@@ -110,7 +117,7 @@ export const resume = {
     },
     {
       title: "ETHGlobal Mumbai — ARC Special Mention",
-      detail: "Dabba received a Special Mention from ARC; official recognition.",
+      detail: "Dabba received a Special Mention from ARC at ETHGlobal Mumbai.",
     },
     {
       title: "Devcon 8",
@@ -130,8 +137,10 @@ export const resume = {
   ],
   certifications: [
     "AWS Academy Cloud Foundations",
-    "Deep Learning with TensorFlow (IBM)",
-    "IBM Watson Services / Watson Studio",
+    "Deep Learning with TensorFlow — IBM Etrain Education (Apr 2026)",
+    "Watson Services – Rapid Development for AI — IBM Career Education Program (Oct 2025)",
+    "IBM Watson Studio — IBM Career Education Program (Apr 2026)",
+    "RDBMS — IBM Career Education Program (Feb 2024)",
   ],
   education: {
     institution: education.institution,
