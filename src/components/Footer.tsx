@@ -5,6 +5,7 @@ const links = [
   { label: "CV", href: "/cv" },
   { label: "GitHub", href: site.github },
   { label: "LinkedIn", href: site.linkedin },
+  { label: "X", href: site.x },
   { label: "Email", href: `mailto:${site.email}` },
 ];
 

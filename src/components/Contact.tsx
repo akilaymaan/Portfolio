@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
-import { Github, Linkedin } from "./ui/BrandIcons";
+import { Github, Linkedin, XIcon } from "./ui/BrandIcons";
 import { site } from "@/data/site";
 import { Reveal } from "./ui/Reveal";
 
@@ -109,6 +109,16 @@ export default function Contact() {
                   >
                     <Linkedin size={15} />
                     LinkedIn
+                    <ArrowUpRight size={12} />
+                  </a>
+                  <a
+                    href={site.x}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-10 items-center gap-2 text-xs text-muted hover:text-accent"
+                  >
+                    <XIcon size={14} />
+                    X
                     <ArrowUpRight size={12} />
                   </a>
                 </div>

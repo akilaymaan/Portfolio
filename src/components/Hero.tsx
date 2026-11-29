@@ -13,7 +13,7 @@ import {
   MapPin,
   Trophy,
 } from "lucide-react";
-import { Github, Linkedin } from "./ui/BrandIcons";
+import { Github, Linkedin, XIcon } from "./ui/BrandIcons";
 import { site } from "@/data/site";
 import { allProjects } from "@/data/projects";
 import { EASE } from "@/lib/anim";
@@ -48,6 +48,7 @@ const highlights = [
 const socials = [
   { label: "GitHub", href: site.github, icon: Github },
   { label: "LinkedIn", href: site.linkedin, icon: Linkedin },
+  { label: "X", href: site.x, icon: XIcon },
   { label: "Email", href: `mailto:${site.email}`, icon: Mail },
 ];
 

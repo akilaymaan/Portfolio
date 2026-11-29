@@ -9,6 +9,7 @@ export const site = {
   phone: "+91 8592039202",
   github: "https://github.com/akilaymaan",
   linkedin: "https://linkedin.com/in/akilayman",
+  x: "https://x.com/akilaymaan",
   website: "https://akilaymaan.me",
   headline: ["Intelligent systems.", "Real-world impact."],
   intro:

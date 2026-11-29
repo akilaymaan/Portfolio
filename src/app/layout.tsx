@@ -125,6 +125,7 @@ const personSchema = {
   sameAs: [
     "https://github.com/akilaymaan",
     "https://linkedin.com/in/akilayman",
+    "https://x.com/akilaymaan",
   ],
 };
 
